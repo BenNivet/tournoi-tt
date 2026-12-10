@@ -51,7 +51,7 @@ tr.lch td:first-child{border-left:5px solid var(--r)}
 .ctr select{width:auto}
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.tbl{border:2px solid #3a3;border-radius:8px;padding:6px 8px;background:#effaef;font-size:13px}.tbl.occ{border-color:var(--r);background:var(--rl)}
 .prog{background:#fff;color:var(--ink);border-radius:8px;padding:3px 12px;font-size:13px;line-height:1.3;text-align:center;box-shadow:0 2px 6px #0004}.prog b{color:var(--r);font-size:16px}.prog:empty{display:none}#prog{margin-left:auto}.prog .det{font-size:11.5px;color:var(--mut)}.prog .bar{height:6px;background:#f1dede;border-radius:3px;margin-top:4px;overflow:hidden}.prog .bar i{display:block;height:100%;background:#2e9e44}
-nav button.hlp{flex:none;margin:4px 10px 4px auto;width:26px;height:26px;padding:0;border:2px solid var(--r);border-radius:50%;color:var(--r);font-size:14px;font-weight:700;line-height:1}nav button.hlp:hover{background:var(--rl)}header button.ico{display:inline-flex;align-items:center;gap:5px}header button:disabled{opacity:.4;cursor:default}
+nav button.fo{margin-left:auto}nav button.hlp{flex:none;margin:4px 10px 4px 4px;width:26px;height:26px;padding:0;border:2px solid var(--r);border-radius:50%;color:var(--r);font-size:14px;font-weight:700;line-height:1}nav button.hlp:hover{background:var(--rl)}header button.ico{display:inline-flex;align-items:center;gap:5px}header button:disabled{opacity:.4;cursor:default}
 tr:has(input[data-f=n]:placeholder-shown) .del{visibility:hidden}
 .del{border-color:#d9c3c3;color:var(--mut);padding:3px 6px;display:inline-flex;align-items:center}.del:hover{border-color:var(--r);color:var(--r)}
 .dur{font-size:12px;font-weight:700;padding:1px 6px;border-radius:9px;background:#e8f5ea;color:#2e7d32;white-space:nowrap}.dur.warn{background:#fff1d6;color:#b26a00}.dur.late{background:var(--r);color:#fff}
@@ -91,21 +91,21 @@ button,select,input{touch-action:manipulation}
 <h1>Tournoi de tennis de table<small>Poules en serpentin · classement intégral</small></h1>
 <div id="mpj" class="prog" title="Nombre de matchs par joueur (poule + tableau)"></div><div id="prog" class="prog"></div>
 <div class="tools">
-<button id="undo" data-a="undo" class="ico" title="Annuler la dernière action" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Annuler</button><button data-a="hist">Sauvegardes</button><button data-a="exp">Exporter</button>
-<button data-a="imp">Importer</button><button data-a="prt">Imprimer</button>
-<button data-a="demo">Démo</button><button data-a="new">Nouveau tournoi</button></div>
-<input type="file" id="file" accept=".csv,.json" hidden></header>
+<button id="undo" data-a="undo" class="ico" title="Annuler la dernière action" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Annuler</button><button data-a="hist">Sauvegardes</button>
+<button data-a="demo">Démo</button><button data-a="new">Nouveau tournoi</button><button data-a="reset" title="Effacer toutes les données de l'application dans ce navigateur">Tout réinitialiser</button></div>
+<input type="file" id="xfile" accept=".xlsx,.xls" hidden></header>
 <nav id="nav"></nav><main id="main"></main>
-<dialog id="hdlg"><h2>Sauvegardes automatiques</h2><p class="hint">Une sauvegarde est faite toutes les 2 minutes pendant que vous utilisez l'application, et avant chaque Nouveau tournoi / Démo / Import / Restauration (30 dernières conservées, dans ce navigateur). Pour une sauvegarde hors navigateur, utilisez Exporter.</p><ol id="hlist"></ol><button data-a="hnow">Sauvegarder maintenant</button> <button class="pri" onclick="hdlg.close()">Fermer</button></dialog>
+<dialog id="idlg"><h2>Importer le classement</h2><p>Un fichier <b>tournois-frouzins.xlsx</b> est disponible sur le site<span id="idate"></span>.</p><p class="hint">Il remplace le classement annuel actuellement chargé dans ce navigateur.</p><button class="pri" data-a="imprepo">Importer le fichier du site</button> <button data-a="impfile">Choisir un autre fichier…</button> <button onclick="idlg.close()">Annuler</button></dialog>
+<dialog id="hdlg"><h2>Sauvegardes automatiques</h2><p class="hint">Une sauvegarde est faite toutes les 2 minutes pendant que vous utilisez l'application, et avant chaque Nouveau tournoi / Démo / Restauration (30 dernières conservées, dans ce navigateur). Pour une sauvegarde hors navigateur, utilisez l'export du Classement annuel.</p><ol id="hlist"></ol><button data-a="hnow">Sauvegarder maintenant</button> <button class="pri" onclick="hdlg.close()">Fermer</button></dialog>
 <dialog id="dlg"><h2>Mode d'emploi</h2><ol>
-<li><b>Démo</b> : le bouton Démo crée un tournoi fictif avec le nombre de joueurs voulu (noms et classements aléatoires).</li><li><b>Joueurs</b> : saisissez les joueurs du meilleur (seed 1) au moins bien classé. Jusqu'à 64 joueurs.</li>
+<li><b>Classement annuel</b> : importez tournois-frouzins.xlsx, cochez les joueurs présents et envoyez-les dans Joueurs ; en fin de tournoi, « Exporter avec le tournoi actuel » produit le fichier mis à jour (nouvelle colonne + total).</li><li><b>Démo</b> : le bouton Démo crée un tournoi fictif avec le nombre de joueurs voulu (noms et classements aléatoires).</li><li><b>Joueurs</b> : saisissez les joueurs du meilleur (seed 1) au moins bien classé. Jusqu'à 64 joueurs.</li>
 <li><b>Poules</b> : 8 poules (ou 4, au choix dans l'onglet Poules) remplies automatiquement en serpentin. Changer en cours de tournoi efface les résultats (avec confirmation).</li>
 <li><b>Résultats poules</b> : indiquez le rang final de chaque joueur dans sa poule.</li>
 <li><b>Classement global</b> : ordre de mérite 1 à 64 (tous les 1ers de poule, puis les 2es…). Il donne les têtes de série du tableau ; réordonnez avec ▲ ▼ selon le niveau réel de chaque poule.</li>
 <li><b>Tableau</b> : 32 places jusqu'à 32 joueurs, 64 au-delà (changement possible). Cliquez sur le vainqueur de chaque match (re-cliquez pour annuler). Les BYE (exempts) vont aux mieux classés. Chaque perdant continue à jouer jusqu'à sa place exacte.</li>
 <li><b>Poules non terminées</b> : le tableau peut être lancé avant la fin des poules ; chaque place est réservée (ex. « Poule 3 – position 2 ») donc les matchs déjà déterminés ne changent pas.</li><li><b>Forfaits</b> : déclarez un joueur parti ou blessé, ses matchs suivants sont gagnés par l'adversaire.</li><li><b>Barrage</b> (8 poules : 9 à 24 joueurs ; 4 poules : 5 à 12 joueurs) : les 1ers sont qualifiés, les 2es affrontent les 3es (2e poule i contre 3e poule i+4, ou i+2 en 4 poules) pour compléter un tableau de 16 (ou 8) ; les perdants jouent les places suivantes. Désactivable dans l'onglet Tableau.</li><li><b>Annuler</b> (ou Ctrl+Z) revient sur la dernière action. <b>Sauvegardes</b> : restauration d'un état automatique précédent.</li><li><b>Palmarès</b> : page imprimable avec podium et classement complet.</li><li><b>Statistiques</b> : plus grosses perfs (victoires contre mieux classé), progression classement initial → final, durées des matchs.</li><li><b>Vue graphique</b>, <b>Matchs à lancer</b> (matchs prêts dans l'ordre de lancement, choix parmi les 8 tables et tables libres) et <b>Classement final</b> se mettent à jour automatiquement.</li></ol>
-<p>Les données sont enregistrées dans ce navigateur. Utilisez <b>Exporter</b> pour sauvegarder le tournoi dans un fichier CSV (lisible dans Excel, ré-importable avec <b>Importer</b>).</p>
 <button class="pri" onclick="dlg.close()">Fermer</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 /*ENGINE*/
 const SEED32=[[1,32],[16,18],[8,25],[10,24],[4,27],[13,22],[5,28],[12,17],[2,31],[15,19],[7,26],[9,23],[3,30],[14,21],[6,29],[11,20]];
@@ -189,43 +189,67 @@ setInterval(tick,20000);
 function busy(G){const b={},po=poolOpen();Object.keys(po).forEach(t=>b[t]={pool:+t});toLaunch(G).forEach(({x})=>{const t=st.tb[x.id];if(t){if(b[t]&&b[t].pool)x.cf=b[t].pool;b[t]=x}});return b}
 /*END*/
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TABS=[['j','Joueurs'],['fo','Forfaits'],['p','Poules'],['rp','Résultats poules'],['cg','Classement global'],['t','Tableau'],['v','Vue graphique'],['ml','Matchs à lancer'],['cf','Classement final'],['pa','Palmarès'],['st','Statistiques']];
-function dl(text,name){const blob=new Blob([text],{type:'text/csv;charset=utf-8'}),file=typeof File=='function'?new File([blob],name,{type:'text/csv'}):null;
- if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){navigator.share({files:[file],title:name}).catch(()=>{});return}
- const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-function toCSV(){const c=ctx(),R=[['type','cle','valeur','valeur2'],['mode','',st.mode],['barrage','',st.bar===false?'0':'1'],['poules','',NPl()]];
- st.players.forEach((p,i)=>{if(p.n||p.r!=='')R.push(['joueur',i+1,p.n,p.r])});
- Object.entries(st.pr).forEach(([k,v])=>R.push(['rang_poule',k,v]));
- if(st.go)st.go.forEach((n,i)=>R.push(['ordre_global',i+1,n]));
- Object.entries(st.w).forEach(([k,v])=>R.push(['vainqueur',k,v]));
- Object.keys(st.l).filter(k=>st.l[k]).forEach(k=>R.push(['lance',k]));
- Object.entries(st.tb).forEach(([k,v])=>R.push(['table',k,v]));
- Object.entries(st.ab).forEach(([k,v])=>R.push(['forfait',k,v]));
- Object.entries(st.ts).forEach(([k,v])=>R.push(['debut',k,v]));
- Object.entries(st.te).forEach(([k,v])=>R.push(['fin',k,v]));
- finalRank(c.G).forEach((n,i)=>R.push(['classement_final',i+1,n||'',n&&n!=='BYE'?(PTS[i]??1):'']));
- return'\ufeff'+R.map(r=>r.map(q).join(';')).join('\r\n')}
-function parseCSV(t){const rows=[];let r=[],f='',inq=false;t=t.replace(/^\ufeff/,'');
- for(let i=0;i<t.length;i++){const ch=t[i];
-  if(inq){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else inq=false}else f+=ch}
-  else if(ch=='"')inq=true;else if(ch==';'){r.push(f);f=''}
-  else if(ch=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(ch!='\r')f+=ch}
- if(f||r.length){r.push(f);rows.push(r)}return rows}
-function fromCSV(t){const s=blank();parseCSV(t).forEach(r=>{const[ty,k,v,v2]=r;
- if(ty=='mode')s.mode=v||'auto';
- else if(ty=='barrage')s.bar=v!=='0';
- else if(ty=='poules')s.np=+v==4?4:8;
- else if(ty=='joueur'&&+k>=1&&+k<=64)s.players[k-1]={n:v||'',r:v2??''};
- else if(ty=='rang_poule')s.pr[k]=+v;
- else if(ty=='ordre_global')(s.go=s.go||[]).push(v);
- else if(ty=='vainqueur')s.w[k]=v;
- else if(ty=='lance')s.l[k]=true;
- else if(ty=='table')s.tb[k]=+v;
- else if(ty=='forfait')s.ab[k]=v||'Parti';
- else if(ty=='debut')s.ts[k]=+v;
- else if(ty=='fin')s.te[k]=+v});
- if(!s.players.some(p=>p.n))throw 0;return s}
+/* Classement annuel : cumul des tournois de l'année (import / export Excel tournois-frouzins.xlsx). */
+let AN;try{AN=JSON.parse(localStorage.getItem('tt-annual'))}catch(e){}
+if(!AN||!AN.players)AN={cols:[],players:[],sel:{},name:''};AN.sel=AN.sel||{};
+AN.pairs=AN.pairs||[];AN.extra=AN.extra||[];AN.cols=AN.cols||[];AN.players.forEach(p=>p.pts=p.pts||{});
+const anSave=()=>{try{localStorage.setItem('tt-annual',JSON.stringify(AN))}catch(e){}};
+/* Double : les équipes sont composées par les joueurs (paires choisies à la main). Niveau d'équipe = (classement A + classement B) / 2. */
+const anPool=()=>AN.players.filter(p=>AN.sel[p.n]).map(p=>({n:p.n,r:p.r,club:p.club})).concat(AN.extra||[]).sort((a,b)=>(+b.r||0)-(+a.r||0));
+const rOf=p=>p&&p.r!==''&&p.r!=null&&!isNaN(+p.r)?+p.r:500;
+function teamsToPlayers(pairs,pool){const by={};pool.forEach(p=>by[p.n]=p);const T=pairs.map(([a,b])=>{const A=by[a],B=by[b];return{n:a+' / '+b,r:String(Math.round((rOf(A)+rOf(B))/2)),m:[{n:a,r:A?A.r:'',c:A?A.club||A.c||'':''},{n:b,r:B?B.r:'',c:B?B.club||B.c||'':''}]}}).sort((x,y)=>+y.r-+x.r).slice(0,64);
+ const s=fix(Object.assign(blank(),{np:st.np,bar:st.bar,mode:st.mode,dbl:true}));s.tm={};T.forEach(t=>s.tm[t.n]=t.m);s.players=T.map(t=>({n:t.n,r:t.r})).concat(Array.from({length:64-T.length},()=>({n:'',r:''})));return s}
+/* Clubs connus (classement annuel + joueurs saisis) pour l'autocomplétion. */
+const shClubs=()=>Object.values(AN.sheets||{}).flatMap(T=>{const k=(T[0]||[]).findIndex(x=>/^club/i.test(String(x).trim()));return k<0?[]:T.slice(1).map(r=>r[k])});
+const clubs=()=>[...new Set(AN.players.map(p=>p.club).concat(shClubs(),st.players.map(p=>p.c),(AN.extra||[]).map(p=>p.club)).map(c=>String(c||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+const anTot=p=>AN.cols.reduce((s,c)=>s+(+p.pts[c]||0),0);
+const anSorted=()=>AN.players.slice().sort((a,b)=>anTot(b)-anTot(a)||rOf(a)-rOf(b));
+const nk=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const SN=s=>String(s).replace(/[\[\]:*?\/\\]/g,'-').trim().slice(0,31)||'Tournoi';
+const num=v=>v===''||v==null||isNaN(+v)?'':+v;
+/* Fichier Excel : 1er onglet « Classement global » (cumul, une colonne par tournoi), puis un onglet par tournoi (nom = nom du tournoi). */
+function anImport(buf){const wb=XLSX.read(buf,{type:'array'}),gn=wb.SheetNames.find(n=>/global|annuel/i.test(n))||wb.SheetNames[0],aoa=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}),R=aoa(gn);
+ const h=(R[0]||[]).map(x=>String(x).trim()),f=re=>h.findIndex(x=>re.test(x)),iN=f(/^nom/i),iC=f(/^club/i),iR=f(/classement|fftt/i),iT=f(/^total/i),iK=f(/^rang$/i);
+ if(iN<0)throw 0;const ci=h.map((x,i)=>i).filter(i=>![iN,iC,iR,iT,iK].includes(i)&&h[i]),cols=ci.map(i=>h[i]);
+ const players=R.slice(1).filter(r=>String(r[iN]).trim()).map(r=>({n:String(r[iN]).trim(),club:iC<0?'':String(r[iC]).trim(),r:iR<0?'':r[iR],pts:Object.fromEntries(ci.map(i=>[h[i],num(r[i])]))})),idx={};players.forEach(p=>idx[nk(p.n)]=p);
+ const sheets={},order=wb.SheetNames.filter(n=>n!==gn);
+ order.forEach(n=>{const T=aoa(n);sheets[n]=T;if(cols.includes(n))return;
+  /* Onglet tournoi sans colonne dans le global : on reprend ses points (colonnes Nom / Points). */
+  const th=(T[0]||[]).map(x=>String(x).trim()),tN=th.findIndex(x=>/^nom/i.test(x)),tP=th.findIndex(x=>/point/i.test(x)),tC=th.findIndex(x=>/^club/i.test(x)),tR=th.findIndex(x=>/classement|fftt/i.test(x));if(tN<0||tP<0)return;
+  cols.push(n);T.slice(1).forEach(r=>{const nm=String(r[tN]).trim();if(!nm)return;let p=idx[nk(nm)];if(!p){p={n:nm,club:tC<0?'':String(r[tC]).trim(),r:tR<0?'':r[tR],pts:{}};players.push(p);idx[nk(nm)]=p}p.pts[n]=num(r[tP])})});
+ AN={cols,players,sheets,order,sel:{},name:AN.name||'',dbl:AN.dbl,pairs:[],extra:AN.extra||[]};anSave()}
+const anKey=()=>JSON.stringify([AN.name,finalRank(ctx().G)]);
+/* Calcule le classement annuel + l'onglet du tournoi actuel (sans rien modifier). */
+function anMerge(verb,quiet){const c=ctx(),fr=finalRank(c.G),name=SN((AN.name||'').trim()||'Tournoi '+new Date().toLocaleDateString('fr-FR').replace(/\//g,'-'));
+ if(/global|annuel/i.test(name)){alert('Le nom du tournoi ne doit pas contenir « global » ni « annuel ».');return}
+ const cols=AN.cols.includes(name)?AN.cols:AN.cols.concat(name),P=AN.players.map(p=>({...p,pts:{...p.pts}})),idx={};P.forEach(p=>{idx[nk(p.n)]=p;delete p.pts[name]});
+ /* Double : chaque joueur de l'équipe reçoit les points de la place de l'équipe. */
+ const mem=n=>{if(st.tm&&st.tm[n])return st.tm[n];const pl=st.players.find(x=>x.n.trim()===n)||{};return[{n,r:pl.r??'',c:pl.c||''}]},FR=[];
+ let res=0;fr.forEach((n,i)=>{if(!n||n==='BYE')return;mem(n).forEach(m=>{let p=idx[nk(m.n)];
+  if(!p){p={n:m.n,club:m.c||'',r:m.r,pts:{}};P.push(p);idx[nk(m.n)]=p}else if(m.c&&m.c.trim())p.club=m.c.trim();p.pts[name]=PTS[i]??1;FR.push({i,t:n,p})});res++});
+ if(!res&&!confirm('Aucun résultat dans le classement final du tournoi actuel. '+verb+' quand même ?'))return;
+if(!quiet&&((AN.order||[]).includes(name)||AN.cols.includes(name))&&!confirm('Le tournoi « '+name+' » existe déjà dans le classement annuel : ses points seront remplacés par ceux du tournoi actuel. Continuer ?'))return;
+ const fftt=p=>p.r===''||p.r==null||isNaN(+p.r)?String(p.r??''):+p.r,tot=p=>cols.reduce((s,k)=>s+(+p.pts[k]||0),0);P.sort((a,b)=>tot(b)-tot(a)||rOf(a)-rOf(b));
+ const G=[['Rang','Nom du joueur','Club','Classement FFTT','Total points',...cols]];P.forEach((p,i)=>G.push([i+1,p.n,p.club||'',fftt(p),tot(p),...cols.map(k=>num(p.pts[k]))]));
+ const D=!!st.dbl,F=[['Rang',...(D?['Équipe']:[]),'Nom du joueur','Club','Classement FFTT','Points tournoi']];FR.forEach(({i,t,p})=>F.push([i+1,...(D?[t]:[]),p.n,p.club||'',fftt(p),PTS[i]??1]));
+ const sheets={...(AN.sheets||{}),[name]:F},order=(AN.order||[]).filter(n=>n!==name).concat(name);
+ return{name,cols,P,G,sheets,order}}
+/* Fichier Excel publié avec le site (GitHub Pages) : proposé à l'import s'il existe, sinon sélection d'un fichier local. */
+const REPO_X='tournois-frouzins.xlsx';
+function repoAsk(auto){if(location.protocol=='file:'||!idlg.showModal)return auto||$('#xfile').click();
+ fetch(REPO_X,{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;const lm=r.headers.get('last-modified');$('#idate').textContent=lm?' (mis à jour le '+new Date(lm).toLocaleString('fr-FR')+')':'';idlg.showModal()}).catch(()=>auto||$('#xfile').click())}
+function anExport(){const m=anMerge('Exporter',AN.applied===anKey());if(!m)return;const{cols,G,sheets,order}=m;
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(G);ws['!cols']=[8,26,20,16,13,...cols.map(()=>16)].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,'Classement global');
+ order.forEach(n=>{const t=XLSX.utils.aoa_to_sheet(sheets[n]);t['!cols']=(sheets[n][0]&&sheets[n][0][1]=='Équipe'?[8,40,26,20,16,14]:[8,26,20,16,14]).map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,t,n)});
+ const out=XLSX.write(wb,{bookType:'xlsx',type:'array'}),blob=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),u=URL.createObjectURL(blob),l=document.createElement('a');
+ l.href=u;l.download='tournois-frouzins.xlsx';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+}
+/* Reporte le classement final du tournoi actuel dans le classement annuel (colonne + onglet au nom du tournoi). Ré-applicable sans doublon. */
+function anApply(){if(!AN.players.length&&!confirm('Aucun classement annuel importé : un nouveau classement sera créé avec uniquement ce tournoi. Continuer ?'))return;
+ const m=anMerge('Reporter');if(!m)return;AN.cols=m.cols;AN.players=m.P.map(p=>({n:p.n,club:p.club||'',r:p.r,pts:p.pts}));AN.sheets=m.sheets;AN.order=m.order;AN.name=AN.name||m.name;AN.applied=anKey();anSave();
+ alert('Classement final reporté dans le classement annuel (tournoi « '+m.name+' »).\nPensez à exporter le fichier Excel pour le sauvegarder.');tab='an';view()}
+const TABS0=[['an','Classement annuel'],['eq','Équipes'],['j','Joueurs'],['p','Poules'],['rp','Résultats poules'],['cg','Classement global'],['t','Tableau'],['v','Vue graphique'],['ml','Matchs à lancer'],['cf','Classement final'],['pa','Palmarès'],['st','Statistiques'],['fo','Forfaits']];
+const tabs=()=>TABS0.filter(([k])=>k!='eq'||AN.dbl);
 let tab='j';
 try{st=JSON.parse(localStorage.getItem('tt-state'))}catch(e){}
 if(!st||!st.players)st=blank();const fix=s=>{s.l=s.l||{};s.tb=s.tb||{};s.ab=s.ab||{};s.ts=s.ts||{};s.te=s.te||{};return s};fix(st);
@@ -245,22 +269,41 @@ function backup(){const H=hist(),j=JSON.stringify(st);if(!names().length)return;
 /* Si une correction (rang de poule, vainqueur, forfait, ordre global…) change les joueurs d'un match
    déjà joué ou lancé, son résultat/table devient faux : on l'efface (en cascade) et on prévient. */
 const sig=()=>{const m={};ctx().G.forEach(g=>g.ms.forEach(x=>m[x.id]=x.A+'|'+x.B));return m};
-function prune(snap){let n=0,ch=true;while(ch){ch=false;ctx().G.forEach(g=>g.ms.forEach(x=>{const id=x.id;
+function prune(snap){let n=0,ch=true;const ids=new Set();ctx().G.forEach(g=>g.ms.forEach(x=>ids.add(x.id)));['w','tb','l','ts','te'].forEach(k=>Object.keys(st[k]).forEach(id=>{if(!ids.has(id)){if(k=='w')n++;delete st[k][id]}}));while(ch){ch=false;ctx().G.forEach(g=>g.ms.forEach(x=>{const id=x.id;
   if(snap[id]!==undefined&&snap[id]!==x.A+'|'+x.B&&(st.w[id]||st.tb[id]||st.ts[id])){delete st.w[id];delete st.tb[id];delete st.l[id];delete st.ts[id];delete st.te[id];n++;ch=true}}))}
- if(n)setTimeout(()=>alert(n+' match(s) du tableau réinitialisé(s) : leurs joueurs ont changé suite à cette modification.\n(Bouton Annuler pour revenir en arrière.)'));}
+ if(n)setTimeout(()=>alert(n+' match(s) du tableau réinitialisé(s) : leurs joueurs ont changé suite à cette modification.\n(Bouton Annuler pour revenir en arrière.)'));return n}
 const hasRes=()=>Object.keys(st.pr).length+Object.keys(st.w).length+Object.keys(st.tb).length>0;
 const nm=n=>n==='BYE'?'<span class="bye">BYE</span>':n===''?'<span class="pl">…</span>':esc(n);
 function head(c){const pg=progress(c),tot=pg.played+pg.ff+pg.left;$('#mpj').innerHTML=c.L.length<2||!pg.mx?'':`Matchs / joueur<div>min <b>${pg.mn}</b> · max <b>${pg.mx}</b></div>`;$('#prog').innerHTML=c.L.length<2?'':`<b>${pg.played}</b> joués${pg.ff?` · <b>${pg.ff}</b> forfait(s)`:''} · <b>${pg.left}</b> restants<div class="det">Poules ${pg.pp}/${pg.pp+pg.pl} · Tableau ${pg.tp+pg.ff}/${pg.tp+pg.ff+pg.tl}</div><div class="bar"><i style="width:${tot?Math.round((tot-pg.left)/tot*100):0}%"></i></div>`}
-let view=function(){const c=ctx();head(c);$('#nav').innerHTML=TABS.map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${k==tab?'on':''}">${l}${k=='ml'?`<span class="badge">${toLaunch(c.G).length}</span>`:''}</button>`).join('')+`<button data-a="help" class="hlp" title="Mode d'emploi" aria-label="Mode d'emploi">?</button>`;
+let view=function(){const c=ctx();head(c);$('#nav').innerHTML=tabs().map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${k==tab?'on':''}${k=='fo'?' fo':''}">${l}${k=='ml'?`<span class="badge">${toLaunch(c.G).length}</span>`:''}</button>`).join('')+`<button data-a="help" class="hlp" title="Mode d'emploi" aria-label="Mode d'emploi">?</button>`;
  $('#main').innerHTML=V[tab](c)}
 const tsel=(x,B)=>`<select data-a="tb" data-id="${x.id}"><option value="">—</option>${Array.from({length:NT},(_,k)=>k+1).filter(t=>!B[t]||B[t].id===x.id).map(t=>`<option value="${t}" ${st.tb[x.id]==t?'selected':''}>Table ${t}</option>`).join('')}</select>`;
 const V={
-j(c){return`<h2>Liste des joueurs</h2><p class="hint">${c.L.length} joueur(s) inscrit(s) (jusqu'à 64). Classez-les du meilleur (seed 1) au moins bien classé : cet ordre répartit les poules.</p>
-${(()=>{const seen={},d=[];c.L.forEach(n=>{const k=n.toLowerCase();seen[k]?d.push(n):seen[k]=1});return d.length?`<div class="card" style="border-color:var(--r);color:var(--r)">⚠ Noms en double : <b>${d.map(esc).join(', ')}</b>. Chaque nom doit être unique (ajoutez l'initiale du prénom par ex.), sinon les résultats se mélangent.</div>`:''})()}
+an(){const L=anSorted(),ns=L.filter(p=>AN.sel[p.n]).length;return`<h2>Classement annuel</h2><p class="hint">Cumul des points de tous les tournois de l'année. 1) Importez le fichier Excel (tournois-frouzins.xlsx). 2) Cochez les joueurs présents aujourd'hui et envoyez-les dans « Joueurs » (triés par classement FFTT). 3) À la fin du tournoi, exportez le fichier : un onglet au nom du tournoi est ajouté avec son classement final, et le « Classement global » (1er onglet) reçoit une colonne de points pour ce tournoi (50 pour le 1er…), total recalculé. Les nouveaux joueurs sont ajoutés automatiquement.</p>
+<div class="ctr noprint"><button data-a="animp">Importer le classement (Excel)</button><button class="pri" data-a="anexp" ${AN.players.length||names().length?'':'disabled'}>Exporter avec le tournoi actuel</button>
+<label>Nom du tournoi actuel : <input type="text" data-an="name" value="${esc(AN.name)}" placeholder="ex. Noël 2026" style="width:180px"></label>
+<label>Format : <select data-a="andbl" style="width:auto"><option value="0">Simple</option><option value="1" ${AN.dbl?'selected':''}>Double (équipes de 2)</option></select></label></div>
+${AN.players.length&&names().length?(()=>{const K=new Set(AN.players.map(p=>nk(p.n))),hors=(st.tm?Object.values(st.tm).flat().map(m=>m.n):names()).filter(n=>!K.has(nk(n)));return`<div class="card">Onglet « Joueurs » : <b>${names().length}</b> joueur(s) pour le tournoi actuel${hors.length?`, dont <b>${hors.length}</b> ajouté(s) à la main, absent(s) du classement annuel : ${hors.map(esc).join(', ')}. Ils seront ajoutés au classement global lors de l'export.`:'.'}</div>`})():''}
+${AN.players.length?`<div class="ctr noprint"><button data-a="anall" data-v="1">Tout cocher</button><button data-a="anall" data-v="0">Tout décocher</button>${AN.dbl?`<button class="pri" data-a="tab" data-k="eq">Composer les équipes (${ns} joueur(s) coché(s)) →</button>`:`<button class="pri" data-a="anuse" ${ns?'':'disabled'}>Utiliser les ${ns} joueur(s) coché(s) pour le tournoi</button>`}</div>
+<div class="card"><table><tr><th class="noprint" style="width:40px">Présent</th><th>Rang</th><th>Nom</th><th>Club</th><th>FFTT</th><th>Total</th>${AN.cols.map(k=>`<th>${esc(k)}</th>`).join('')}</tr>
+${L.map((p,i)=>`<tr class="${AN.sel[p.n]?'lch':''}"><td class="noprint"><input type="checkbox" data-ans="${esc(p.n)}" ${AN.sel[p.n]?'checked':''} style="width:20px;height:20px;accent-color:var(--r)"></td><td>${i+1}</td><td>${esc(p.n)}</td><td class="pl">${esc(p.club)}</td><td>${esc(p.r)}</td><td><b>${anTot(p)}</b></td>${AN.cols.map(k=>`<td>${esc(p.pts[k])}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="card pl">Aucun classement importé.</div>'}`},
+eq(){AN.pairs=AN.pairs||[];AN.extra=AN.extra||[];const pool=anPool(),ok0=new Set(pool.map(p=>p.n));AN.pairs.forEach(p=>p.forEach((x,k)=>{if(x&&!ok0.has(x))p[k]=''}));const inP=new Set(AN.pairs.flat().filter(Boolean)),free=pool.filter(p=>!inP.has(p.n)),by={};pool.forEach(p=>by[p.n]=p);
+ const opt=(cur)=>`<option value="">—</option>`+pool.filter(p=>p.n===cur||!inP.has(p.n)).map(p=>`<option value="${esc(p.n)}" ${p.n===cur?'selected':''}>${esc(p.n)} (${rOf(p)})</option>`).join('');
+ const full=AN.pairs.filter(([a,b])=>a&&b).length,ok=pool.length&&pool.length%2==0&&!free.length&&full==AN.pairs.length;
+ return`<h2>Composition des équipes (double)</h2><p class="hint">Les joueurs choisissent leur partenaire. Joueurs disponibles = cochés dans « Classement annuel » + ajoutés ci-dessous. Formez les paires, puis validez : les équipes sont envoyées dans « Joueurs », classées par niveau = (classement A + classement B) / 2. À l'export, chaque joueur reçoit les points de la place de son équipe.</p>
+<div class="card"><b>Ajouter un joueur hors classement :</b> <span class="ctr" style="display:inline-flex;margin:0"><input type="text" id="exn" placeholder="Prénom Nom" style="width:180px"><select id="exc" style="width:180px" onchange="exco.style.display=this.value=='*'?'':'none';if(this.value=='*')exco.focus()"><option value="">— Club —</option>${clubs().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}<option value="*">Autre (saisir)…</option></select><input type="text" id="exco" placeholder="Nom du club" style="width:150px;display:none"><input type="number" id="exr" placeholder="Classement" style="width:110px"><button data-a="exadd">Ajouter</button></span>
+${AN.extra.length?`<div style="margin-top:6px">${AN.extra.map((p,i)=>`<span class="badge" style="background:#fff;color:var(--ink);border:1px solid var(--line);padding:2px 8px;margin-right:4px">${esc(p.n)}${p.club?' – '+esc(p.club):''} (${rOf(p)}) <a href="#" data-a="exdel" data-i="${i}" style="color:var(--r)">✕</a></span>`).join('')}</div>`:''}</div>
+<div class="card"><p style="margin:0 0 6px"><b>${pool.length}</b> joueur(s) disponible(s) · <b>${full}</b> équipe(s) complète(s)${free.length?` · <b style="color:var(--r)">${free.length} sans partenaire</b> : ${free.map(p=>esc(p.n)).join(', ')}`:''}</p>
+${pool.length%2?'<p style="color:var(--r);margin:0 0 6px">⚠ Nombre impair de joueurs : ajoutez ou retirez un joueur pour former des équipes de 2.</p>':''}
+<table><tr><th style="width:50px">#</th><th>Joueur 1</th><th>Joueur 2</th><th style="width:110px">Niveau</th><th class="noprint" style="width:44px"></th></tr>
+${AN.pairs.map(([a,b],i)=>`<tr><td>${i+1}</td><td><select data-a="pair" data-i="${i}" data-k="0">${opt(a)}</select></td><td><select data-a="pair" data-i="${i}" data-k="1">${opt(b)}</select></td><td>${a&&b?Math.round((rOf(by[a])+rOf(by[b]))/2):''}</td><td class="noprint"><button class="del" data-a="pdel" data-i="${i}" title="Supprimer cette équipe">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="pl">Aucune équipe.</td></tr>'}</table>
+<div class="ctr" style="margin-top:8px"><button data-a="padd" ${free.length>=1?'':'disabled'}>+ Ajouter une équipe</button><button data-a="pclr" ${AN.pairs.length?'':'disabled'}>Vider les équipes</button><button class="pri" data-a="puse" ${ok?'':'disabled'}>Valider les ${full} équipe(s) pour le tournoi</button></div></div>`},
+j(c){const CL=clubs();return`<h2>Liste des joueurs</h2><p class="hint">${st.dbl?'<b>Tournoi en double</b> : chaque ligne est une équipe (composée dans l\'onglet Équipes), classement = moyenne des deux joueurs. ':''}${c.L.length} ${st.dbl?'équipe(s)':'joueur(s) inscrit(s)'} (jusqu'à 64). Classez-les du meilleur (seed 1) au moins bien classé : cet ordre répartit les poules.</p>
+${(()=>{const seen={},d=[];c.L.forEach(n=>{const k=nk(n);seen[k]?d.push(n):seen[k]=1});return d.length?`<div class="card" style="border-color:var(--r);color:var(--r)">⚠ Noms en double : <b>${d.map(esc).join(', ')}</b>. Chaque nom doit être unique (ajoutez l'initiale du prénom par ex.), sinon les résultats se mélangent.</div>`:''})()}
 ${hasRes()?'<div class="card" style="border-color:#e0a000">⚠ Des résultats sont déjà saisis : ajouter, retirer ou déplacer un joueur modifie les poules et le tableau.</div>':''}
 <div class="ctr"><button data-a="sort">Trier par classement (points)</button><button data-a="clr">Vider la liste</button></div>
-<div class="card"><table><tr><th style="width:60px">Seed</th><th>Nom du joueur</th><th style="width:140px">Classement</th><th class="noprint" style="width:44px"></th></tr>
-${st.players.map((p,i)=>`<tr><td>${i+1}</td><td><input type="text" placeholder=" " data-i="${i}" data-f="n" value="${esc(p.n)}"></td><td><input type="number" data-i="${i}" data-f="r" value="${esc(p.r)}"></td><td class="noprint">${true?`<button class="del" data-a="del" data-i="${i}" title="Supprimer ce joueur" aria-label="Supprimer ce joueur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`:''}</td></tr>`).join('')}</table></div>`},
+<div class="card"><table><tr><th style="width:60px">Seed</th><th>Nom du joueur</th>${st.dbl?'':'<th style="width:200px">Club</th>'}<th style="width:140px">Classement</th><th class="noprint" style="width:44px"></th></tr>
+${st.players.map((p,i)=>`<tr><td>${i+1}</td><td><input type="text" placeholder=" " data-i="${i}" data-f="n" value="${esc(p.n)}" ${st.dbl?'readonly title="Nom d\'équipe : modifiez la composition dans l\'onglet Équipes"':''}></td>${st.dbl?'':`<td><select data-a="pclub" data-i="${i}"><option value="">—</option>${[...new Set(CL.concat(p.c?[p.c]:[]))].map(c=>`<option value="${esc(c)}" ${c===p.c?'selected':''}>${esc(c)}</option>`).join('')}<option value="*">Autre (saisir)…</option></select></td>`}<td><input type="number" data-i="${i}" data-f="r" value="${esc(p.r)}"></td><td class="noprint">${true?`<button class="del" data-a="del" data-i="${i}" title="Supprimer ce joueur" aria-label="Supprimer ce joueur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`:''}</td></tr>`).join('')}</table></div>`},
 p(c){const K=c.P.length,rows=Math.max(1,...c.P.map(p=>p.filter(Boolean).length));return`<h2>Composition des ${K} poules</h2><p class="hint">Répartition automatique en serpentin : seed 1 en poule 1 … seed ${K} en poule ${K}, puis seed ${K+1} revient en poule ${K}, etc. Les poules sont jouées sur la table du même numéro.</p>
 <div class="ctr noprint">Nombre de poules : <select data-a="np"><option value="8">8 poules</option><option value="4" ${K==4?'selected':''}>4 poules</option></select><span class="pl">${K==4?'Barrage 2es / 3es jusqu\'à 12 joueurs (tableau de 8), tableau direct au-delà.':'Barrage 2es / 3es jusqu\'à 24 joueurs (tableau de 16), tableau direct au-delà.'}</span></div>
 <div class="card"><table><tr><th>Position</th>${c.P.map((_,i)=>`<th>Poule ${i+1}</th>`).join('')}</tr>
@@ -287,11 +330,13 @@ v(c){const main=c.G.filter(g=>g.off==0),fin=main[main.length-1].ms[0],pf=c.G.fin
 <div class="col"><h3>Champion</h3><div class="champ">🏆<br>${fin.W?esc(fin.W):'…'}</div></div></div>
 <div class="card" style="max-width:340px;margin-top:14px"><h2 style="font-size:15px">Petite finale (3ème / 4ème)</h2><div class="bx"><div class="${pf.W&&pf.W===pf.A?'w':''}">${nm(pf.A)}</div><div class="${pf.W&&pf.W===pf.B?'w':''}">${nm(pf.B)}</div></div>
 <p style="margin:8px 0 0">🥉 3ème : <b>${nm(pf.W)}</b> · 4ème : ${nm(pf.L)}</p></div>`},
-ml(c){const l=toLaunch(c.G),B=busy(c.G),free=[];for(let t=1;t<=NT;t++)if(!B[t])free.push(t);
+ml(c){const PT={};st.players.forEach(p=>{const n=p.n.trim();if(!n)return;const m=st.tm&&st.tm[n];if(m)PT[n]=Math.floor(m.reduce((s,x)=>s+rOf(x),0)/2/100);else if(p.r!==''&&!isNaN(+p.r))PT[n]=Math.floor(+p.r/100)});
+ const cl=n=>PT[n]!=null?` <small class="pl">(${PT[n]})</small>`:'',ec=(a,b)=>PT[a]==null||PT[b]==null?'<span class="pl">—</span>':(d=>d?`<b>${d}</b> classement${d>1?'s':''}`:'même classement')(Math.abs(PT[a]-PT[b]));
+ const l=toLaunch(c.G),B=busy(c.G),free=[];for(let t=1;t<=NT;t++)if(!B[t])free.push(t);
  return`<h2>Matchs à lancer</h2><p class="hint">Matchs prêts, dans l'ordre où les lancer (tours les plus avancés dans le tableau d'abord, finales en dernier). Choisissez une table pour lancer un match ; elle se libère dès que le vainqueur est saisi. ⏱ = durée depuis le lancement (orange à 20 min, rouge à 30 min). La table d'une poule non terminée (poule 3 → table 3) reste occupée tant que tous les rangs de la poule ne sont pas saisis.</p>
 <div class="card"><b>Tables :</b> <div class="tables">${Array.from({length:NT},(_,k)=>{const t=k+1,x=B[t];return`<div class="tbl ${x?'occ':''}"><b>Table ${t}</b><br>${x?(x.pool?'Poule '+x.pool+' en cours':esc(x.A)+' – '+esc(x.B)+'<br>'+dur(x.id)+(x.cf?'<br><b style="color:var(--r)">⚠ Poule '+x.cf+' pas finie</b>':'')):'Libre'}</div>`}).join('')}</div>
 <p style="margin:8px 0 0">${free.length?`Tables libres : <b>${free.join(', ')}</b>`:'Aucune table libre.'}</p></div>
-<div class="card"><table><tr><th>#</th><th>Type de match</th><th>Joueur A</th><th>Joueur B</th><th style="width:120px">Table</th><th class="noprint">Vainqueur</th></tr>${l.map((m,i)=>`<tr class="${st.tb[m.x.id]||st.l[m.x.id]?'lch':''}"><td>${i+1}</td><td>${m.t}</td><td>${esc(m.x.A)}</td><td>${esc(m.x.B)}</td><td>${tsel(m.x,B)} ${dur(m.x.id)}</td><td class="noprint"><button data-a="win" data-id="${m.x.id}" data-s="A">A</button> <button data-a="win" data-id="${m.x.id}" data-s="B">B</button></td></tr>`).join('')||'<tr><td colspan=6 class="pl">Aucun match prêt pour le moment.</td></tr>'}</table></div>`},
+<div class="card"><table><tr><th>#</th><th>Type de match</th><th>Joueur A</th><th>Joueur B</th><th>Écart</th><th style="width:120px">Table</th><th class="noprint" style="width:96px">Vainqueur</th></tr>${l.map((m,i)=>`<tr class="${st.tb[m.x.id]?'lch':''}"><td>${i+1}</td><td>${m.t}</td><td>${esc(m.x.A)}${cl(m.x.A)}</td><td>${esc(m.x.B)}${cl(m.x.B)}</td><td>${ec(m.x.A,m.x.B)}</td><td>${tsel(m.x,B)} ${dur(m.x.id)}</td><td class="noprint" style="white-space:nowrap"><button data-a="win" data-id="${m.x.id}" data-s="A">A</button> <button data-a="win" data-id="${m.x.id}" data-s="B">B</button></td></tr>`).join('')||'<tr><td colspan=7 class="pl">Aucun match prêt pour le moment.</td></tr>'}</table></div>`},
 fo(c){return`<h2>Forfaits (départ / blessure)</h2><p class="hint">Un joueur déclaré parti ou blessé perd automatiquement tous ses matchs de tableau non encore joués (son adversaire est déclaré vainqueur). Les résultats déjà saisis sont conservés.</p>
 <div class="card"><table><tr><th>Joueur</th><th style="width:200px">État</th></tr>${c.L.map(n=>`<tr class="${st.ab[n]?'lch':''}"><td>${esc(n)}</td><td><select data-a="ab" data-n="${esc(n)}">${[['','Présent'],['Parti','Parti'],['Blessé','Blessé']].map(([v,l])=>`<option value="${v}" ${(st.ab[n]||'')==v?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan=2 class="pl">Aucun joueur.</td></tr>'}</table></div>`},
 pa(c){const r=finalRank(c.G).map((n,i)=>({n,i})).filter(x=>x.n&&x.n!=='BYE'),done=!progress(c).left,pod=[1,0,2].map(k=>r.find(x=>x.i==k));
@@ -308,12 +353,13 @@ st(c){const pts={},seed={};st.players.forEach((p,i)=>{const n=p.n.trim();if(n){p
  const ff=Object.keys(st.ab).filter(n=>seed[n]),avg=D.length?D.reduce((a,m)=>a+m.dur,0)/D.length:0;
  const row=(a,cls)=>a.length?a:`<tr><td colspan=9 class="pl">${cls}</td></tr>`;
  const sg=g=>g>0?`<span class="up">▲ +${g}</span>`:g<0?`<span class="dn">▼ ${g}</span>`:'=';
- return`<h2>Statistiques du tournoi</h2><p class="hint">Calculées à partir des points saisis dans « Joueurs » (classement initial = seed) et des résultats du tableau. Les forfaits ne comptent pas comme perfs. Les durées ne concernent que les matchs lancés sur une table.</p>
+ return`<h2>Statistiques du tournoi</h2><p class="hint">Calculées à partir des points saisis dans « Joueurs » (classement initial = seed) et des résultats du tableau. Les forfaits ne comptent pas comme perfs.</p>
 <div class="kpi"><div><small>Matchs de tableau joués</small><b>${M.length}</b></div><div><small>Perfs (victoire contre mieux classé)</small><b>${perf.length}</b><small>${M.length?Math.round(perf.length/M.length*100)+' % des matchs':''}</small></div>
 <div><small>Plus grosse perf</small><b>${perf[0]?'+'+perf[0].d+' pts':'—'}</b><small>${perf[0]?esc(perf[0].W):''}</small></div>
-<div><small>Durée moyenne</small><b>${D.length?mn(avg):'—'}</b><small>${D.length} match(s) chronométré(s)</small></div>
-<div><small>Match le plus long</small><b>${D[0]?mn(D[0].dur):'—'}</b><small>${D[0]?esc(D[0].W)+' – '+esc(D[0].L):''}</small></div>
-<div><small>Forfaits</small><b>${ff.length}</b><small>${ff.map(esc).join(', ')}</small></div></div>
+${(()=>{const up=ev.filter(x=>x.g>0)[0],pc={};perf.forEach(m=>pc[m.W]=(pc[m.W]||0)+1);const best=Object.entries(pc).sort((a,b)=>b[1]-a[1])[0],V=Object.values(pts).filter(v=>v>0),avg=V.length?Math.round(V.reduce((a,b)=>a+b,0)/V.length):0;const SV=V.slice().sort((a,b)=>a-b),h=SV.length>>1,med=SV.length?Math.round(SV.length%2?SV[h]:(SV[h-1]+SV[h])/2):0;
+ return`<div><small>Meilleure progression</small><b>${up?'+'+up.g+' places':'—'}</b><small>${up?esc(up.n)+' ('+up.s+'e → '+up.f+'e)':''}</small></div>
+<div><small>Roi des perfs</small><b>${best?best[1]+' perf'+(best[1]>1?'s':''):'—'}</b><small>${best?esc(best[0]):''}</small></div>
+<div><small>Classement moyen / médian</small><b>${V.length?avg+' / '+med+' pts':'—'}</b><small>${V.length?'de '+Math.min(...V)+' à '+Math.max(...V)+' pts':''}</small></div>`})()}</div>
 <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr))">
 <div class="card"><h2 style="font-size:16px">🔥 Plus grosses perfs</h2><table><tr><th>#</th><th>Vainqueur</th><th>Battu</th><th>Écart</th><th>Match</th></tr>${row(perf.slice(0,10).map((m,i)=>`<tr><td>${i+1}</td><td><b>${esc(m.W)}</b> <small class="pl">${pts[m.W]}</small></td><td>${esc(m.L)} <small class="pl">${pts[m.L]}</small></td><td class="up">+${m.d}</td><td class="pl">${m.t.replace(' (Tour 1)','')}</td></tr>`).join(''),'Aucune perf pour le moment.')}</table></div>
 <div class="card"><h2 style="font-size:16px">🎯 Surprises en poule</h2><table><tr><th>Joueur</th><th>Poule</th><th>Attendu</th><th>Final</th><th>Écart</th></tr>${row(pu.slice(0,10).map(x=>`<tr><td>${esc(x.n)}</td><td>${x.p}</td><td>${x.s}</td><td>${x.r}</td><td>${sg(x.g)}</td></tr>`).join(''),'Aucune surprise en poule.')}</table></div>
@@ -321,20 +367,32 @@ st(c){const pts={},seed={};st.players.forEach((p,i)=>{const n=p.n.trim();if(n){p
 <div class="card"><h2 style="font-size:16px">📉 Plus fortes baisses</h2><table><tr><th>Joueur</th><th>Initial</th><th>Final</th><th>Écart</th></tr>${row(ev.filter(x=>x.g<0).reverse().slice(0,10).map(x=>`<tr><td>${esc(x.n)}</td><td>${x.s}</td><td>${x.f}</td><td>${sg(x.g)}</td></tr>`).join(''),'Classement final pas encore connu.')}</table></div>
 </div>
 <div class="card"><h2 style="font-size:16px">Classement initial → final (tous les joueurs)</h2><table><tr><th>Final</th><th>Joueur</th><th>Points</th><th>Initial</th><th>Évolution</th></tr>${row(ev.slice().sort((a,b)=>a.f-b.f).map(x=>`<tr><td>${x.f}</td><td>${esc(x.n)}</td><td>${pts[x.n]||''}</td><td>${x.s}</td><td>${sg(x.g)}</td></tr>`).join(''),'Aucune place finale connue pour le moment.')}</table></div>`},
-cf(c){const r=finalRank(c.G);return`<h2>Classement final du tournoi</h2><p class="hint">Se met à jour au fil des résultats.</p>
-<div class="ctr noprint"><button class="pri" data-a="expcf">Exporter le classement final (CSV)</button></div>
+cf(c){const r=finalRank(c.G),nm0=(AN.name||'').trim();return`<h2>Classement final du tournoi</h2><p class="hint">Se met à jour au fil des résultats.</p>
+<div class="ctr noprint"><button class="pri" data-a="anapply">Reporter dans le classement annuel</button><span class="pl">Tournoi : <b>${nm0?esc(nm0):'(nom à saisir dans Classement annuel, sinon date du jour)'}</b>${st.dbl?' · double : chaque joueur reçoit les points de son équipe':''}</span></div>
 <div class="card"><table><tr><th style="width:70px">Rang</th><th>Nom</th><th style="width:90px">Points</th></tr>${r.map((n,i)=>n==='BYE'?'':`<tr class="${i<3?'p1':''}"><td>${i+1}</td><td>${nm(n||'')}</td><td>${n&&n!=='BYE'?PTS[i]??1:''}</td></tr>`).join('')}</table></div>`}};
+/* Changement de nom : un simple renommage (correction de faute) garde les résultats ; sinon les matchs concernés sont réinitialisés. Pas de re-rendu si rien n'a changé (ne casse pas le clic / Tab suivant). */
+let fsnap=null,fold='';document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f=='n'){fsnap=sig();fold=e.target.defaultValue.trim()}});
+document.addEventListener('change',e=>{const t=e.target;if(!(t.dataset&&t.dataset.f=='n'&&fsnap))return;const nw=t.value.trim(),L=names();
+ if(fold&&nw&&fold!==nw&&!L.filter(x=>x===nw).slice(1).length){const re=v=>v.split('|').map(x=>x===fold?nw:x).join('|');Object.keys(fsnap).forEach(k=>fsnap[k]=re(fsnap[k]));if(st.ab[fold]){st.ab[nw]=st.ab[fold];delete st.ab[fold]}if(st.go)st.go=st.go.map(x=>x===fold?nw:x)}
+ const n=prune(fsnap);fsnap=null;fold=nw;t.defaultValue=t.value;save();if(n)view();else head(ctx())});
 document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.f)head(ctx())});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f){st.players[+t.dataset.i][t.dataset.f]=t.value;save('in'+t.dataset.i+t.dataset.f)}});
-document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a,snap=/^(pr|ab|tb)$/.test(a)?sig():null,_s=save;const save=(k)=>{if(snap)prune(snap);_s(k)};
- if(a=='pr'){t.value?st.pr[t.dataset.k]=+t.value:delete st.pr[t.dataset.k];if(t.value)deduce(+t.dataset.k.split('_')[0]);save();view()}
- if(a=='tb'){const id=t.dataset.id;t.value?(st.tb[id]=+t.value,st.l[id]=true,st.ts[id]=st.ts[id]||Date.now()):(delete st.tb[id],delete st.l[id],delete st.ts[id]);save();view()}
- if(a=='ab'){t.value?st.ab[t.dataset.n]=t.value:delete st.ab[t.dataset.n];save();view()}
- if(a=='mode'){st.mode=t.value;save();view()}
- if(a=='bar'){st.bar=t.value=='1';save();view()}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.an=='name'){AN.name=t.value;anSave();return}if(t.dataset.f){st.players[+t.dataset.i][t.dataset.f]=t.value;save('in'+t.dataset.i+t.dataset.f)}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.a=='pclub'){const i=+t.dataset.i;let v=t.value;if(v=='*'){v=(prompt('Nom du club :')||'').trim();if(!v){view();return}}st.players[i].c=v;save();view();return}
+  if(t.dataset.a=='andbl'){AN.dbl=t.value=='1';if(!AN.dbl&&tab=='eq')tab='an';anSave();view();return}
+  if(t.dataset.a=='pair'){AN.pairs[+t.dataset.i][+t.dataset.k]=t.value;anSave();view();return}
+  if(t.dataset.ans!==undefined){t.checked?AN.sel[t.dataset.ans]=true:(delete AN.sel[t.dataset.ans],AN.pairs.forEach(p=>p.forEach((x,k)=>{if(x===t.dataset.ans)p[k]=''})));anSave();view();return}
+  if(t.id=='xfile'&&t.files[0]){const f=new FileReader();f.onload=()=>{try{if(typeof XLSX=='undefined')throw'lib';anImport(new Uint8Array(f.result));tab='an';view()}catch(x){alert(x==='lib'?'Bibliothèque Excel non chargée (connexion Internet requise).':'Fichier Excel invalide : une colonne « Nom du joueur » est requise.')}};f.readAsArrayBuffer(t.files[0]);t.value='';return}
+});
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a,snap=/^(pr|ab|tb|mode|bar)$/.test(a)?sig():null,sv=(k)=>{if(snap)prune(snap);save(k)};
+ if(a=='pr'){t.value?st.pr[t.dataset.k]=+t.value:delete st.pr[t.dataset.k];if(t.value)deduce(+t.dataset.k.split('_')[0]);sv();view()}
+ if(a=='tb'){const id=t.dataset.id;t.value?(st.tb[id]=+t.value,st.l[id]=true,st.ts[id]=st.ts[id]||Date.now()):(delete st.tb[id],delete st.l[id],delete st.ts[id]);sv();view()}
+ if(a=='ab'){t.value?st.ab[t.dataset.n]=t.value:delete st.ab[t.dataset.n];sv();view()}
+ if((a=='mode'||a=='bar')&&Object.keys(st.w).length&&!confirm('Changer le format du tableau peut effacer des résultats déjà saisis dans le tableau.\n(Le bouton Annuler permet de revenir en arrière.)\n\nContinuer ?')){view();return}
+ if(a=='mode'){st.mode=t.value;sv();view()}
+ if(a=='bar'){st.bar=t.value=='1';sv();view()}
  if(a=='np'){const v=+t.value;if(hasRes()&&!confirm('Le tournoi est déjà en cours.\nPasser à '+v+' poules recompose les poules et efface les résultats des poules et du tableau (tables, vainqueurs, ordre global).\nLes forfaits sont conservés. Le bouton Annuler permet de revenir en arrière.\n\nContinuer ?')){view();return}
-  st.np=v;st.pr={};st.go=null;st.w={};st.l={};st.tb={};st.ts={};st.te={};save();view()}
- if(t.id=='file'&&t.files[0]){const fl=t.files[0],f=new FileReader();f.onload=()=>{try{const s=/\.json$/i.test(fl.name)?JSON.parse(f.result):fromCSV(f.result);if(!s.players)throw 0;backup();st=fix(s);save();view()}catch(x){alert('Fichier invalide.')}};f.readAsText(fl);t.value=''}});
+  st.np=v;st.pr={};st.go=null;st.w={};st.l={};st.tb={};st.ts={};st.te={};sv();view()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName=='SELECT')return;const a=b.dataset.a,d=b.dataset,snap=/^(win|mv|gauto)$/.test(a)?sig():null;
  if(a=='undo')return undo();
  if(a=='hist')return showHist();
@@ -343,15 +401,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a=='prtpa'){tab='pa';view();return print()}
  if(a=='tab'){tab=d.k;view();scrollTo(0,0);return}
  if(a=='help')return dlg.showModal?dlg.showModal():alert(dlg.innerText);
- if(a=='prt')return print();
- if(a=='imp')return $('#file').click();
- if(a=='expcf'){const R=[['Rang','Nom','Points']];finalRank(ctx().G).forEach((n,i)=>n!=='BYE'&&R.push([i+1,n||'',n&&n!=='BYE'?(PTS[i]??1):'']));
-  dl('\ufeff'+R.map(r=>r.map(q).join(';')).join('\r\n'),'classement-final.csv');return}
- if(a=='exp'){dl(toCSV(),'tournoi-'+new Date().toISOString().slice(0,16).replace(/[T:]/g,'-')+'.csv');return}
- if(a=='demo'){const v=prompt('Nombre de joueurs pour la démo (2 à 64) ?\nLe tournoi actuel sera remplacé.','24');if(v===null)return;const n=Math.round(+v);if(!(n>=2&&n<=64)){alert('Saisissez un nombre entre 2 et 64.');return}
-  const F=['Lucas','Hugo','Léa','Emma','Nathan','Chloé','Louis','Manon','Jules','Camille','Arthur','Inès','Tom','Sarah','Paul','Zoé','Théo','Lina','Noah','Julie','Adam','Clara','Gabriel','Alice'],N=['Martin','Bernard','Dubois','Thomas','Robert','Richard','Petit','Durand','Leroy','Moreau','Simon','Laurent','Lefebvre','Michel','Garcia','David','Bertrand','Roux','Vincent','Fournier','Morel','Girard','Andre','Mercier'],used=new Set(),P=[];
+  if(a=='animp')return repoAsk();
+  if(a=='impfile'){idlg.close();return $('#xfile').click()}
+  if(a=='imprepo'){idlg.close();if(typeof XLSX=='undefined'){alert('Bibliothèque Excel non chargée (connexion Internet requise).');return}
+   fetch(REPO_X,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{anImport(new Uint8Array(b));tab='an';view()}).catch(()=>alert('Impossible de lire le fichier du site. Choisissez un fichier sur votre appareil.'));return}
+  if(a=='anapply')return anApply();
+  if(a=='anexp'){if(typeof XLSX=='undefined'){alert('Bibliothèque Excel non chargée (connexion Internet requise).');return}return anExport()}
+  if(a=='padd'){AN.pairs.push(['','']);anSave();view();return}
+  if(a=='pdel'){AN.pairs.splice(+d.i,1);anSave();view();return}
+  if(a=='pclr'){if(confirm('Supprimer toutes les équipes ?')){AN.pairs=[];anSave();view()}return}
+  if(a=='exadd'){const n=$('#exn').value.trim(),r=$('#exr').value.trim(),club=($('#exc').value=='*'?$('#exco').value:$('#exc').value).trim();if(!n)return;if(AN.players.concat(AN.extra).some(p=>nk(p.n)==nk(n))){alert('« '+n+' » est déjà dans la liste.');return}AN.extra.push({n,r,club});anSave();view();return}
+  if(a=='exdel'){e.preventDefault();const n=AN.extra[+d.i].n;AN.extra.splice(+d.i,1);AN.pairs.forEach(p=>p.forEach((x,k)=>{if(x===n)p[k]=''}));anSave();view();return}
+  if(a=='puse'){const pool=anPool();if(pool.length%2){alert('Nombre impair de joueurs : impossible de former des équipes de 2.');return}
+   if(!confirm((names().length?'La liste actuelle'+(hasRes()?' et tous les résultats saisis':'')+' sera remplacée.\n':'')+AN.pairs.length+' équipe(s) envoyée(s) dans « Joueurs ». Continuer ?'))return;
+   backup();st=teamsToPlayers(AN.pairs,pool);save();tab='j';view();return}
+  if(a=='anall'){AN.sel={};if(d.v=='1')AN.players.forEach(p=>AN.sel[p.n]=true);else{const S=new Set((AN.extra||[]).map(p=>p.n));AN.pairs.forEach(p=>p.forEach((x,k)=>{if(x&&!S.has(x))p[k]=''}))}anSave();view();return}
+  if(a=='anuse'){if(AN.dbl){alert('Format double : composez les équipes dans l\'onglet Équipes.');return}const L=AN.players.filter(p=>AN.sel[p.n]).sort((x,y)=>(+y.r||0)-(+x.r||0)).slice(0,64);
+   if(!confirm((names().length?'La liste actuelle des joueurs'+(hasRes()?' et tous les résultats saisis':'')+' sera remplacée.\n':'')+L.length+' joueur(s) envoyé(s) dans « Joueurs », triés par classement FFTT. Continuer ?'))return;
+   backup();st=fix(Object.assign(blank(),{np:st.np,bar:st.bar,mode:st.mode}));st.players=L.map(p=>({n:p.n,r:p.r===''?'':String(p.r),c:p.club||''})).concat(Array.from({length:64-L.length},()=>({n:'',r:''})));tab='j'}
+ if(a=='demo'){const D=!!AN.dbl,v=prompt('Nombre '+(D?'d\'équipes':'de joueurs')+' pour la démo (2 à 64) ?\nLe tournoi actuel sera remplacé.','16');if(v===null)return;const nt=Math.round(+v);if(!(nt>=2&&nt<=64)){alert('Saisissez un nombre entre 2 et 64.');return}const n=D?2*nt:nt;
+  const F=['Lucas','Hugo','Léa','Emma','Nathan','Chloé','Louis','Manon','Jules','Camille','Arthur','Inès','Tom','Sarah','Paul','Zoé','Théo','Lina','Noah','Julie','Adam','Clara','Gabriel','Alice'],N=['Martin','Bernard','Dubois','Thomas','Robert','Richard','Petit','Durand','Leroy','Moreau','Simon','Laurent','Lefebvre','Michel','Garcia','David','Bertrand','Roux','Vincent','Fournier','Morel','Girard','Andre','Mercier'],used=new Set(AN.players.map(p=>p.n)),P=[];
+  /* Classement annuel importé : on coche au hasard n joueurs connus (tous si n est supérieur), le reste est complété par des joueurs fictifs. */
+  if(AN.players.length){const K=AN.players.slice().sort(()=>Math.random()-.5).slice(0,n);K.forEach(p=>{P.push({n:p.n,r:p.r===''||isNaN(+p.r)?'500':String(+p.r),c:p.club||'',club:p.club||''})})}
   while(P.length<n){const nm=F[Math.random()*F.length|0]+' '+N[Math.random()*N.length|0];if(used.has(nm))continue;used.add(nm);P.push({n:nm,r:String(500+Math.floor(Math.random()*2500))})}
+  if(D){const S=P.slice().sort(()=>Math.random()-.5),pairs=[];for(let k=0;k<S.length;k+=2)pairs.push([S[k].n,S[k+1].n]);backup();st=teamsToPlayers(pairs,P);save();tab='j';view();return}
   P.sort((x,y)=>+y.r-+x.r);backup();const keep={np:st.np,bar:st.bar,mode:st.mode};st=Object.assign(blank(),keep);st.players=P.concat(Array.from({length:64-n},()=>({n:'',r:''})));save();tab='j';view();return}
+ if(a=='reset'){if(!confirm('Tout réinitialiser ?\n\nSeront effacés de ce navigateur : le tournoi en cours, le classement annuel importé, les sauvegardes automatiques et l\'historique Annuler.\n\nPensez à exporter le classement annuel avant si besoin. Cette action est définitive.'))return;
+  ['tt-state','tt-annual','tt-hist'].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('tt-undo');location.reload();return}
  if(a=='new'){if(confirm('Effacer tout le tournoi et repartir à zéro ?\n(Une sauvegarde est faite avant, et le bouton Annuler permet de revenir en arrière.)')){backup();st=blank();save();tab='j';view()}return}
  if(a=='sort'){if(hasRes()&&!confirm('Trier la liste efface tous les résultats saisis (poules, tableau, tables). Continuer ?'))return;const L=st.players.filter(p=>p.n.trim());L.sort((x,y)=>(+y.r||0)-(+x.r||0));st.players=L.concat(Array.from({length:64-L.length},()=>({n:'',r:''})));st.go=null;st.pr={};st.w={};st.l={};st.tb={};st.ts={};st.te={}}
  if(a=='clr'){if(!confirm('Vider la liste des joueurs et tous les résultats ?'))return;st=fix(Object.assign(blank(),{np:st.np,bar:st.bar,mode:st.mode}))}
@@ -362,11 +438,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a=='gauto')st.go=null;
  if(a=='mv'){const o=ctx().o,i=+d.i,j=i+ +d.d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];st.go=o}
  if(a=='lnch'){st.l[d.id]?delete st.l[d.id]:st.l[d.id]=true}
- if(a=='win'){const x=d.id;st.w[x]===d.s?delete st.w[x]:(st.w[x]=d.s,delete st.tb[x],st.ts[x]&&(st.te[x]=Date.now()));
+ if(a=='win'){const x=d.id;st.w[x]===d.s?delete st.w[x]:(st.w[x]=d.s,delete st.tb[x],delete st.l[x],st.ts[x]&&(st.te[x]=Date.now()));
   if(!st.w[x]){delete st.te[x];delete st.ts[x]}}
  if(snap)prune(snap);save();view()});
-function showHist(){const H=hist();$('#hlist').innerHTML=H.map((h,i)=>`<li>${new Date(h.t).toLocaleString('fr-FR')} – ${h.n} joueurs <button data-a="hres" data-i="${i}">Restaurer</button></li>`).join('')||'<li class="pl">Aucune sauvegarde pour le moment.</li>';if(!hdlg.showModal){alert('Sauvegardes non disponibles sur ce navigateur (iOS 15.4 minimum). Utilisez Exporter.');return}hdlg.open||hdlg.showModal()}
+function showHist(){const H=hist();$('#hlist').innerHTML=H.map((h,i)=>`<li>${new Date(h.t).toLocaleString('fr-FR')} – ${h.n} joueurs <button data-a="hres" data-i="${i}">Restaurer</button></li>`).join('')||'<li class="pl">Aucune sauvegarde pour le moment.</li>';if(!hdlg.showModal){alert('Sauvegardes non disponibles sur ce navigateur (iOS 15.4 minimum). Utilisez l\'export du Classement annuel.');return}hdlg.open||hdlg.showModal()}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
 const _v=view;view=function(){_v();tick();const u=$('#undo');if(u){u.disabled=!UNDO.length}};
 view();
+/* Au démarrage, sans classement annuel chargé : proposer le fichier du site s'il existe. */
+if(!AN.players.length)repoAsk(true);
 </script></body></html>
