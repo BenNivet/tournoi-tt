@@ -16,7 +16,7 @@ button{cursor:pointer;border:1px solid var(--r);background:#fff;color:var(--r);b
 header button{padding:3px 8px;font-size:13.5px;border-color:#fff8;background:#ffffff1f;color:#fff}header button:hover{background:#fff3}
 button.pri{background:var(--r);color:#fff}
 nav{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink);padding:6px 11px;white-space:nowrap;font-size:14px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink);padding:6px 8px;white-space:nowrap;font-size:13px}
 nav button.on{border-bottom-color:var(--r);color:var(--r)}
 .badge{background:var(--r);color:#fff;border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px}
 main{padding:12px 16px;max-width:1250px;margin:auto}
@@ -51,7 +51,7 @@ tr.lch td:first-child{border-left:5px solid var(--r)}
 .ctr select{width:auto}
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}.tbl{border:2px solid #3a3;border-radius:8px;padding:6px 8px;background:#effaef;font-size:13px}.tbl.occ{border-color:var(--r);background:var(--rl)}
 .prog{background:#fff;color:var(--ink);border-radius:8px;padding:3px 12px;font-size:13px;line-height:1.3;text-align:center;box-shadow:0 2px 6px #0004}.prog b{color:var(--r);font-size:16px}.prog:empty{display:none}#prog{margin-left:auto}.prog .det{font-size:11.5px;color:var(--mut)}.prog .bar{height:6px;background:#f1dede;border-radius:3px;margin-top:4px;overflow:hidden}.prog .bar i{display:block;height:100%;background:#2e9e44}
-nav button.fo{margin-left:auto}nav button.hlp{flex:none;margin:4px 10px 4px 4px;width:26px;height:26px;padding:0;border:2px solid var(--r);border-radius:50%;color:var(--r);font-size:14px;font-weight:700;line-height:1}nav button.hlp:hover{background:var(--rl)}header button.ico{display:inline-flex;align-items:center;gap:5px}header button:disabled{opacity:.4;cursor:default}
+nav button.hlp{flex:none;margin:4px 10px 4px auto;width:26px;height:26px;padding:0;border:2px solid var(--r);border-radius:50%;color:var(--r);font-size:14px;font-weight:700;line-height:1}nav button.hlp:hover{background:var(--rl)}header button.ico{display:inline-flex;align-items:center;gap:5px}header button:disabled{opacity:.4;cursor:default}
 tr:has(input[data-f=n]:placeholder-shown) .del{visibility:hidden}
 .del{border-color:#d9c3c3;color:var(--mut);padding:3px 6px;display:inline-flex;align-items:center}.del:hover{border-color:var(--r);color:var(--r)}
 .dur{font-size:12px;font-weight:700;padding:1px 6px;border-radius:9px;background:#e8f5ea;color:#2e7d32;white-space:nowrap}.dur.warn{background:#fff1d6;color:#b26a00}.dur.late{background:var(--r);color:#fff}
@@ -60,6 +60,8 @@ tr:has(input[data-f=n]:placeholder-shown) .del{visibility:hidden}
 .up{color:#2e7d32;font-weight:700}.dn{color:var(--r);font-weight:700}
 .pal{columns:2;column-gap:30px}.pal div{break-inside:avoid;padding:3px 0;border-bottom:1px solid var(--line)}.pal b{display:inline-block;width:40px;color:var(--r)}
 #hlist button{margin-left:8px}
+.tbl{position:relative}.tbl.hs{border-color:#999;background:#eee;color:#777}.tbl .tog{position:absolute;top:4px;right:4px;padding:0 5px;font-size:11px;font-weight:600;border-color:#ccc;color:var(--mut)}
+.seg{display:inline-flex;border:2px solid var(--r);border-radius:10px;overflow:hidden;margin:0 0 12px}.seg button{border:0;border-radius:0;padding:7px 16px;background:#fff;color:var(--r);font-size:15px}.seg button+button{border-left:2px solid var(--r)}.seg button.on{background:var(--r);color:#fff}.seg small{font-weight:400;opacity:.8;margin-left:4px;font-size:12px}
 dialog{max-width:640px;border:0;border-radius:12px;padding:20px;box-shadow:0 10px 40px #0006}
 dialog h2{margin-bottom:8px}dialog li{margin-bottom:6px}
 /* Mobile (iPhone) */
@@ -73,7 +75,7 @@ button,select,input{touch-action:manipulation}
  h1{font-size:15px;min-width:0;flex:1 1 100%}h1 small{display:none}
  .prog{padding:2px 8px;font-size:12px;flex:1}#prog{margin-left:0}.prog b{font-size:14px}
  .tools{width:100%;gap:4px}header .tools button{flex:1 1 auto;padding:4px 6px;font-size:12.5px}
- nav button{padding:8px 9px;font-size:13px}
+ nav button{padding:8px 7px;font-size:12.5px}
  main{padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
  .card{padding:8px}
  input[type=text],input[type=number],select{font-size:16px}
@@ -99,11 +101,10 @@ button,select,input{touch-action:manipulation}
 <dialog id="hdlg"><h2>Sauvegardes automatiques</h2><p class="hint">Une sauvegarde est faite toutes les 2 minutes pendant que vous utilisez l'application, et avant chaque Nouveau tournoi / Démo / Restauration (30 dernières conservées, dans ce navigateur). Pour une sauvegarde hors navigateur, utilisez l'export du Classement annuel.</p><ol id="hlist"></ol><button data-a="hnow">Sauvegarder maintenant</button> <button class="pri" onclick="hdlg.close()">Fermer</button></dialog>
 <dialog id="dlg"><h2>Mode d'emploi</h2><ol>
 <li><b>Classement annuel</b> : importez tournois-frouzins.xlsx, cochez les joueurs présents et envoyez-les dans Joueurs ; en fin de tournoi, « Exporter avec le tournoi actuel » produit le fichier mis à jour (nouvelle colonne + total).</li><li><b>Démo</b> : le bouton Démo crée un tournoi fictif avec le nombre de joueurs voulu (noms et classements aléatoires).</li><li><b>Joueurs</b> : saisissez les joueurs du meilleur (seed 1) au moins bien classé. Jusqu'à 64 joueurs.</li>
-<li><b>Poules</b> : 8 poules (ou 4, au choix dans l'onglet Poules) remplies automatiquement en serpentin. Changer en cours de tournoi efface les résultats (avec confirmation).</li>
-<li><b>Résultats poules</b> : indiquez le rang final de chaque joueur dans sa poule.</li>
-<li><b>Classement global</b> : ordre de mérite 1 à 64 (tous les 1ers de poule, puis les 2es…). Il donne les têtes de série du tableau ; réordonnez avec ▲ ▼ selon le niveau réel de chaque poule.</li>
-<li><b>Tableau</b> : 32 places jusqu'à 32 joueurs, 64 au-delà (changement possible). Cliquez sur le vainqueur de chaque match (re-cliquez pour annuler). Les BYE (exempts) vont aux mieux classés. Chaque perdant continue à jouer jusqu'à sa place exacte.</li>
-<li><b>Poules non terminées</b> : le tableau peut être lancé avant la fin des poules ; chaque place est réservée (ex. « Poule 3 – position 2 ») donc les matchs déjà déterminés ne changent pas.</li><li><b>Forfaits</b> : déclarez un joueur parti ou blessé, ses matchs suivants sont gagnés par l'adversaire.</li><li><b>Barrage</b> (8 poules : 9 à 24 joueurs ; 4 poules : 5 à 12 joueurs) : les 1ers sont qualifiés, les 2es affrontent les 3es (2e poule i contre 3e poule i+4, ou i+2 en 4 poules) pour compléter un tableau de 16 (ou 8) ; les perdants jouent les places suivantes. Désactivable dans l'onglet Tableau.</li><li><b>Annuler</b> (ou Ctrl+Z) revient sur la dernière action. <b>Sauvegardes</b> : restauration d'un état automatique précédent.</li><li><b>Palmarès</b> : page imprimable avec podium et classement complet.</li><li><b>Statistiques</b> : plus grosses perfs (victoires contre mieux classé), progression classement initial → final, durées des matchs.</li><li><b>Vue graphique</b>, <b>Matchs à lancer</b> (matchs prêts dans l'ordre de lancement, choix parmi les 8 tables et tables libres) et <b>Classement final</b> se mettent à jour automatiquement.</li></ol>
+<li><b>Poules</b> : 8 poules (ou 4) remplies automatiquement en serpentin ; on y saisit aussi le rang final de chaque joueur. Changer en cours de tournoi efface les résultats (avec confirmation).</li>
+<li><b>Classement global</b> (en bas de l'onglet Poules) : ordre de mérite 1 à 64 (tous les 1ers de poule, puis les 2es…). Il donne les têtes de série du tableau ; réordonnez avec ▲ ▼ selon le niveau réel de chaque poule.</li>
+<li><b>Tableau</b> : 32 places jusqu'à 32 joueurs, 64 au-delà (automatique). Cliquez sur le vainqueur de chaque match (re-cliquez pour annuler). Les BYE (exempts) vont aux mieux classés. Chaque perdant continue à jouer jusqu'à sa place exacte.</li>
+<li><b>Poules non terminées</b> : le tableau peut être lancé avant la fin des poules ; chaque place est réservée (ex. « Poule 3 – position 2 ») donc les matchs déjà déterminés ne changent pas.</li><li><b>Forfaits</b> : dans l'onglet Joueurs, colonne Forfait, déclarez un joueur parti ou blessé ; ses matchs suivants sont gagnés par l'adversaire.</li><li><b>Barrage</b> (par défaut : 8 poules de 9 à 24 joueurs ; 4 poules de 5 à 12 joueurs) : les 1ers sont qualifiés, les 2es affrontent les 3es (2e poule i contre 3e poule i+4, ou i+2 en 4 poules) pour compléter un tableau de 16 (ou 8) ; les perdants jouent les places suivantes. Oui / Non dans l'onglet Tableau : « Oui » force le barrage même au-delà (les 4es et 5es de poule sont alors classés à la suite).</li><li><b>Annuler</b> (ou Ctrl+Z) revient sur la dernière action. <b>Sauvegardes</b> : restauration d'un état automatique précédent.</li><li><b>Classement final</b> : podium (palmarès imprimable), classement complet avec les points, et report dans le classement annuel.</li><li><b>Statistiques</b> : plus grosses perfs (victoires contre mieux classé), progression classement initial → final.</li><li><b>Tableau</b> : sélecteur Liste / Graphique (arbre). <b>Matchs à lancer</b> (matchs prêts dans l'ordre de lancement, choix parmi les 8 tables et tables libres) et <b>Classement final</b> se mettent à jour automatiquement.</li></ol>
 <button class="pri" onclick="dlg.close()">Fermer</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -112,7 +113,7 @@ const SEED32=[[1,32],[16,18],[8,25],[10,24],[4,27],[13,22],[5,28],[12,17],[2,31]
 const SEED64=[[1,64],[32,33],[16,49],[17,48],[8,57],[25,40],[9,56],[24,41],[4,61],[29,36],[13,52],[20,45],[5,60],[28,37],[12,53],[21,44],[2,63],[31,34],[15,50],[18,47],[7,58],[26,39],[10,55],[23,42],[3,62],[30,35],[14,51],[19,46],[6,59],[27,38],[11,54],[22,43]];
 const PTS=[50,45,42,39,36,33,30,28,26,24,22,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,1];
 const RN={4:'Demi-finales',8:'Quarts de finale',16:'Huitièmes de finale',32:'Seizièmes de finale',64:'Trente-deuxièmes de finale'};
-const blank=()=>({players:Array.from({length:64},()=>({n:'',r:''})),pr:{},go:null,w:{},l:{},tb:{},ab:{},ts:{},te:{},mode:'auto'});
+const blank=()=>({players:Array.from({length:64},()=>({n:'',r:''})),pr:{},go:null,w:{},l:{},tb:{},ab:{},ts:{},te:{}});
 let st;
 const names=()=>st.players.map(p=>p.n.trim()).filter(Boolean);
 const NPl=()=>st.np==4?4:8;
@@ -138,7 +139,8 @@ const SEED16=[[1,16],[8,9],[5,12],[4,13],[3,14],[6,11],[7,10],[2,15]],SEED8=[[1,
 /* Barrage (<= 24 joueurs) : le 2e de la poule i rencontre le 3e de la poule i+4 (jamais la même poule,
    et le vainqueur ne peut pas retomber au 1er tour sur le 1er de la poule du 3e). Les 8 vainqueurs
    rejoignent les 8 premiers dans un tableau de 16 ; les 8 perdants jouent les places 17 à 24. */
-const useBar=N=>{const K=NPl();return N>K&&N<=3*K&&st.bar!==false};
+const barDef=N=>{const K=NPl();return N>K&&N<=3*K};
+const useBar=N=>N>NPl()&&(st.bar===undefined||st.bar===null?barDef(N):!!st.bar);
 function build(S,bar){const G=[];
  const K=NPl();if(bar)G.push({off:-1,m:32,title:'Barrage (2e de poule contre 3e de poule)',ms:Array.from({length:K},(_,i)=>({id:'B-'+i,a:{q:i,k:1},b:{q:(i+K/2)%K,k:2}}))});
  G.grp=function grp(e,off){const m=e.length,ms=[],W=[],L=[];
@@ -155,11 +157,12 @@ function solve(S,N,order,bar,P){const G=build(S,bar),memo={},RK=P?ranked(P):[];
   let ff=false;
   if(a!==''&&b!==''){if(a==='BYE')w=b;else if(b==='BYE')w=a;else if(st.w[x.id]==='A')w=a;else if(st.w[x.id]==='B')w=b;
    else if(st.ab[a]||st.ab[b]){w=st.ab[a]&&!st.ab[b]?b:a;ff=true}}
-  x.A=a;x.B=b;x.W=w;x.L=w===''?'':(w===a?b:a);x.ff=ff;x.auto=a==='BYE'||b==='BYE'||ff;memo[x.id]={w:x.W,l:x.L}}));return G}
-function ctx(){const L=names(),P=pools(L),{o,org,lab}=globalOrder(P),bar=useBar(L.length),S=bar?2*NPl():st.mode=='auto'?(L.length<=32?32:64):+st.mode;
+  x.A=a;x.B=b;x.W=w;x.L=w===''?'':(w===a?b:a);x.ff=ff;x.auto=a==='BYE'||b==='BYE'||ff;memo[x.id]={w:x.W,l:x.L}}));
+ if(bar&&P){const K=P.length,sz=P.map(p=>p.filter(Boolean).length),T=[];for(let k=3;k<Math.max(0,...sz);k++)for(let q=0;q<K;q++)if(k<sz[q])T.push(RK[q][k]||'');G.tail={at:3*K,T}}return G}
+function ctx(){const L=names(),P=pools(L),{o,org,lab}=globalOrder(P),bar=useBar(L.length),S=bar?2*NPl():(L.length<=32?32:64);
  const F1=new Set(ranked(P).map(r=>r[0]).filter(Boolean)),o1=bar?o.map((n,i)=>n?(F1.has(n)?n:null):(lab[i]&&/position 1$/.test(lab[i])?'':null)).filter(x=>x!==null):o;
  return{L,P,o,org,lab,S,bar,G:solve(S,L.length,o1,bar,P)}}
-function finalRank(G){const r=[];G.forEach(g=>{if(g.m==2){r[g.off]=g.ms[0].W;r[g.off+1]=g.ms[0].L}});return r}
+function finalRank(G){const r=[];G.forEach(g=>{if(g.m==2){r[g.off]=g.ms[0].W;r[g.off+1]=g.ms[0].L}});if(G.tail)G.tail.T.forEach((n,j)=>r[G.tail.at+j]=n);return r}
 /* Ordre : tours les plus précoces d'abord (ils débloquent la suite), et dans un même tour
    les matchs de classement les plus loin dans le tableau d'abord ; la finale en dernier. */
 function toLaunch(G){const o=[];G.forEach(g=>g.ms.forEach(x=>{if(x.A&&x.B&&x.A!=='BYE'&&x.B!=='BYE'&&!x.W)o.push({t:g.title,x,m:g.m,off:g.off})}));
@@ -186,7 +189,7 @@ function poolOpen(){const P=pools(names()),o={};P.forEach((pl,p)=>{if(p<NT&&pl.s
 const dur=id=>st.ts[id]?`<span class="dur" data-ts="${st.ts[id]}"></span>`:'';
 function tick(){document.querySelectorAll('.dur[data-ts]').forEach(e=>{const m=Math.floor((Date.now()-+e.dataset.ts)/60000);e.textContent='⏱ '+(m<1?'< 1 min':m+' min');e.className='dur'+(m>=30?' late':m>=20?' warn':'')})}
 setInterval(tick,20000);
-function busy(G){const b={},po=poolOpen();Object.keys(po).forEach(t=>b[t]={pool:+t});toLaunch(G).forEach(({x})=>{const t=st.tb[x.id];if(t){if(b[t]&&b[t].pool)x.cf=b[t].pool;b[t]=x}});return b}
+function busy(G){const b={},po=poolOpen();Object.keys(st.off||{}).forEach(t=>{if(st.off[t])b[t]={off:true}});Object.keys(po).forEach(t=>{if(!b[t])b[t]={pool:+t}});toLaunch(G).forEach(({x})=>{const t=st.tb[x.id];if(t){if(b[t]&&b[t].pool)x.cf=b[t].pool;if(b[t]&&b[t].off)x.co=1;b[t]=x}});return b}
 /*END*/
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* Classement annuel : cumul des tournois de l'année (import / export Excel tournois-frouzins.xlsx). */
@@ -198,7 +201,7 @@ const anSave=()=>{try{localStorage.setItem('tt-annual',JSON.stringify(AN))}catch
 const anPool=()=>AN.players.filter(p=>AN.sel[p.n]).map(p=>({n:p.n,r:p.r,club:p.club})).concat(AN.extra||[]).sort((a,b)=>(+b.r||0)-(+a.r||0));
 const rOf=p=>p&&p.r!==''&&p.r!=null&&!isNaN(+p.r)?+p.r:500;
 function teamsToPlayers(pairs,pool){const by={};pool.forEach(p=>by[p.n]=p);const T=pairs.map(([a,b])=>{const A=by[a],B=by[b];return{n:a+' / '+b,r:String(Math.round((rOf(A)+rOf(B))/2)),m:[{n:a,r:A?A.r:'',c:A?A.club||A.c||'':''},{n:b,r:B?B.r:'',c:B?B.club||B.c||'':''}]}}).sort((x,y)=>+y.r-+x.r).slice(0,64);
- const s=fix(Object.assign(blank(),{np:st.np,bar:st.bar,mode:st.mode,dbl:true}));s.tm={};T.forEach(t=>s.tm[t.n]=t.m);s.players=T.map(t=>({n:t.n,r:t.r})).concat(Array.from({length:64-T.length},()=>({n:'',r:''})));return s}
+ const s=fix(Object.assign(blank(),{np:st.np,dbl:true}));s.tm={};T.forEach(t=>s.tm[t.n]=t.m);s.players=T.map(t=>({n:t.n,r:t.r})).concat(Array.from({length:64-T.length},()=>({n:'',r:''})));return s}
 /* Clubs connus (classement annuel + joueurs saisis) pour l'autocomplétion. */
 const shClubs=()=>Object.values(AN.sheets||{}).flatMap(T=>{const k=(T[0]||[]).findIndex(x=>/^club/i.test(String(x).trim()));return k<0?[]:T.slice(1).map(r=>r[k])});
 const clubs=()=>[...new Set(AN.players.map(p=>p.club).concat(shClubs(),st.players.map(p=>p.c),(AN.extra||[]).map(p=>p.club)).map(c=>String(c||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
@@ -248,11 +251,11 @@ function anExport(){const m=anMerge('Exporter',AN.applied===anKey());if(!m)retur
 function anApply(){if(!AN.players.length&&!confirm('Aucun classement annuel importé : un nouveau classement sera créé avec uniquement ce tournoi. Continuer ?'))return;
  const m=anMerge('Reporter');if(!m)return;AN.cols=m.cols;AN.players=m.P.map(p=>({n:p.n,club:p.club||'',r:p.r,pts:p.pts}));AN.sheets=m.sheets;AN.order=m.order;AN.name=AN.name||m.name;AN.applied=anKey();anSave();
  alert('Classement final reporté dans le classement annuel (tournoi « '+m.name+' »).\nPensez à exporter le fichier Excel pour le sauvegarder.');tab='an';view()}
-const TABS0=[['an','Classement annuel'],['eq','Équipes'],['j','Joueurs'],['p','Poules'],['rp','Résultats poules'],['cg','Classement global'],['t','Tableau'],['v','Vue graphique'],['ml','Matchs à lancer'],['cf','Classement final'],['pa','Palmarès'],['st','Statistiques'],['fo','Forfaits']];
+const TABS0=[['an','Classement annuel'],['eq','Équipes'],['j','Joueurs'],['p','Poules'],['t','Tableau'],['ml','Matchs à lancer'],['cf','Classement final'],['st','Statistiques']];
 const tabs=()=>TABS0.filter(([k])=>k!='eq'||AN.dbl);
 let tab='j';
 try{st=JSON.parse(localStorage.getItem('tt-state'))}catch(e){}
-if(!st||!st.players)st=blank();const fix=s=>{s.l=s.l||{};s.tb=s.tb||{};s.ab=s.ab||{};s.ts=s.ts||{};s.te=s.te||{};return s};fix(st);
+if(!st||!st.players)st=blank();const fix=s=>{s.off=s.off||{};s.l=s.l||{};s.tb=s.tb||{};s.ab=s.ab||{};s.ts=s.ts||{};s.te=s.te||{};return s};fix(st);
 /* Annuler : pile des états précédents (coalescence des frappes clavier sur 2 s).
    Historique : instantané automatique toutes les 2 min (30 max) dans le navigateur. */
 let UNDO=[],lastJ=JSON.stringify(st),lastK='',lastT=0;
@@ -275,7 +278,7 @@ function prune(snap){let n=0,ch=true;const ids=new Set();ctx().G.forEach(g=>g.ms
 const hasRes=()=>Object.keys(st.pr).length+Object.keys(st.w).length+Object.keys(st.tb).length>0;
 const nm=n=>n==='BYE'?'<span class="bye">BYE</span>':n===''?'<span class="pl">…</span>':esc(n);
 function head(c){const pg=progress(c),tot=pg.played+pg.ff+pg.left;$('#mpj').innerHTML=c.L.length<2||!pg.mx?'':`Matchs / joueur<div>min <b>${pg.mn}</b> · max <b>${pg.mx}</b></div>`;$('#prog').innerHTML=c.L.length<2?'':`<b>${pg.played}</b> joués${pg.ff?` · <b>${pg.ff}</b> forfait(s)`:''} · <b>${pg.left}</b> restants<div class="det">Poules ${pg.pp}/${pg.pp+pg.pl} · Tableau ${pg.tp+pg.ff}/${pg.tp+pg.ff+pg.tl}</div><div class="bar"><i style="width:${tot?Math.round((tot-pg.left)/tot*100):0}%"></i></div>`}
-let view=function(){const c=ctx();head(c);$('#nav').innerHTML=tabs().map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${k==tab?'on':''}${k=='fo'?' fo':''}">${l}${k=='ml'?`<span class="badge">${toLaunch(c.G).length}</span>`:''}</button>`).join('')+`<button data-a="help" class="hlp" title="Mode d'emploi" aria-label="Mode d'emploi">?</button>`;
+let view=function(){const c=ctx();head(c);$('#nav').innerHTML=tabs().map(([k,l])=>`<button data-a="tab" data-k="${k}" class="${k==tab?'on':''}">${l}${k=='ml'?`<span class="badge">${toLaunch(c.G).length}</span>`:''}</button>`).join('')+`<button data-a="help" class="hlp" title="Mode d'emploi" aria-label="Mode d'emploi">?</button>`;
  $('#main').innerHTML=V[tab](c)}
 const tsel=(x,B)=>`<select data-a="tb" data-id="${x.id}"><option value="">—</option>${Array.from({length:NT},(_,k)=>k+1).filter(t=>!B[t]||B[t].id===x.id).map(t=>`<option value="${t}" ${st.tb[x.id]==t?'selected':''}>Table ${t}</option>`).join('')}</select>`;
 const V={
@@ -302,48 +305,38 @@ j(c){const CL=clubs();return`<h2>Liste des joueurs</h2><p class="hint">${st.dbl?
 ${(()=>{const seen={},d=[];c.L.forEach(n=>{const k=nk(n);seen[k]?d.push(n):seen[k]=1});return d.length?`<div class="card" style="border-color:var(--r);color:var(--r)">⚠ Noms en double : <b>${d.map(esc).join(', ')}</b>. Chaque nom doit être unique (ajoutez l'initiale du prénom par ex.), sinon les résultats se mélangent.</div>`:''})()}
 ${hasRes()?'<div class="card" style="border-color:#e0a000">⚠ Des résultats sont déjà saisis : ajouter, retirer ou déplacer un joueur modifie les poules et le tableau.</div>':''}
 <div class="ctr"><button data-a="sort">Trier par classement (points)</button><button data-a="clr">Vider la liste</button></div>
-<div class="card"><table><tr><th style="width:60px">Seed</th><th>Nom du joueur</th>${st.dbl?'':'<th style="width:200px">Club</th>'}<th style="width:140px">Classement</th><th class="noprint" style="width:44px"></th></tr>
-${st.players.map((p,i)=>`<tr><td>${i+1}</td><td><input type="text" placeholder=" " data-i="${i}" data-f="n" value="${esc(p.n)}" ${st.dbl?'readonly title="Nom d\'équipe : modifiez la composition dans l\'onglet Équipes"':''}></td>${st.dbl?'':`<td><select data-a="pclub" data-i="${i}"><option value="">—</option>${[...new Set(CL.concat(p.c?[p.c]:[]))].map(c=>`<option value="${esc(c)}" ${c===p.c?'selected':''}>${esc(c)}</option>`).join('')}<option value="*">Autre (saisir)…</option></select></td>`}<td><input type="number" data-i="${i}" data-f="r" value="${esc(p.r)}"></td><td class="noprint">${true?`<button class="del" data-a="del" data-i="${i}" title="Supprimer ce joueur" aria-label="Supprimer ce joueur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`:''}</td></tr>`).join('')}</table></div>`},
-p(c){const K=c.P.length,rows=Math.max(1,...c.P.map(p=>p.filter(Boolean).length));return`<h2>Composition des ${K} poules</h2><p class="hint">Répartition automatique en serpentin : seed 1 en poule 1 … seed ${K} en poule ${K}, puis seed ${K+1} revient en poule ${K}, etc. Les poules sont jouées sur la table du même numéro.</p>
-<div class="ctr noprint">Nombre de poules : <select data-a="np"><option value="8">8 poules</option><option value="4" ${K==4?'selected':''}>4 poules</option></select><span class="pl">${K==4?'Barrage 2es / 3es jusqu\'à 12 joueurs (tableau de 8), tableau direct au-delà.':'Barrage 2es / 3es jusqu\'à 24 joueurs (tableau de 16), tableau direct au-delà.'}</span></div>
-<div class="card"><table><tr><th>Position</th>${c.P.map((_,i)=>`<th>Poule ${i+1}</th>`).join('')}</tr>
-${Array.from({length:rows},(_,k)=>k).map(k=>`<tr><td>${k+1}</td>${c.P.map(p=>`<td>${esc(p[k])}</td>`).join('')}</tr>`).join('')}
-<tr><td><b>Nb joueurs</b></td>${c.P.map(p=>`<td><b>${p.filter(Boolean).length}</b></td>`).join('')}</tr></table></div>`},
-rp(c){const R=ranked(c.P);return`<h2>Résultats des poules</h2><p class="hint">Indiquez le rang final de chaque joueur dans sa poule (1 = 1er). Le classement de la poule se remplit tout seul. Quand il ne reste qu'un joueur sans rang, son rang est déduit automatiquement.</p><div class="g">
-${c.P.map((pl,p)=>{const n=pl.filter(Boolean).length;return`<div class="card"><h2 style="font-size:16px">Poule ${p+1}</h2><table><tr><th>#</th><th>Nom</th><th style="width:80px">Rang</th></tr>
+<div class="card"><table><tr><th style="width:60px">Seed</th><th>Nom du joueur</th>${st.dbl?'':'<th style="width:200px">Club</th>'}<th style="width:140px">Classement</th><th class="noprint" style="width:120px">Forfait</th><th class="noprint" style="width:44px"></th></tr>
+${st.players.map((p,i)=>`<tr class="${st.ab[p.n.trim()]?'lch':''}"><td>${i+1}</td><td><input type="text" placeholder=" " data-i="${i}" data-f="n" value="${esc(p.n)}" ${st.dbl?'readonly title="Nom d\'équipe : modifiez la composition dans l\'onglet Équipes"':''}></td>${st.dbl?'':`<td><select data-a="pclub" data-i="${i}"><option value="">—</option>${[...new Set(CL.concat(p.c?[p.c]:[]))].map(c=>`<option value="${esc(c)}" ${c===p.c?'selected':''}>${esc(c)}</option>`).join('')}<option value="*">Autre (saisir)…</option></select></td>`}<td><input type="number" data-i="${i}" data-f="r" value="${esc(p.r)}"></td><td class="noprint">${p.n.trim()?`<select data-a="ab" data-n="${esc(p.n.trim())}">${[['','Présent'],['Parti','Parti'],['Blessé','Blessé']].map(([v,l])=>`<option value="${v}" ${(st.ab[p.n.trim()]||'')==v?'selected':''}>${l}</option>`).join('')}</select>`:''}</td><td class="noprint">${true?`<button class="del" data-a="del" data-i="${i}" title="Supprimer ce joueur" aria-label="Supprimer ce joueur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`:''}</td></tr>`).join('')}</table></div>`},
+p(c){const R=ranked(c.P),K=c.P.length;return`<h2>Poules</h2><p class="hint">${K} poules remplies en serpentin (seed 1 en poule 1 … seed ${K} en poule ${K}, puis seed ${K+1} revient en poule ${K}…), jouées sur la table du même numéro. Indiquez le rang final de chaque joueur (1 = 1er) : seuls les rangs encore libres sont proposés, et le dernier est déduit automatiquement.</p>
+<div class="ctr noprint"><div class="seg" style="margin:0"><button data-a="np" data-v="8" class="${K==8?'on':''}">8 poules</button><button data-a="np" data-v="4" class="${K==4?'on':''}">4 poules</button></div><span class="pl">Par défaut : ${K==4?'Barrage 2es / 3es jusqu\'à 12 joueurs (tableau de 8), tableau direct au-delà.':'Barrage 2es / 3es jusqu\'à 24 joueurs (tableau de 16), tableau direct au-delà.'}</span></div><div class="g">
+${c.P.map((pl,p)=>{const n=pl.filter(Boolean).length;if(!n)return'';return`<div class="card"><h2 style="font-size:16px">Poule ${p+1} <small class="pl" style="text-transform:none;font-weight:400">· ${n} joueurs · table ${p+1}</small></h2><table><tr><th>#</th><th>Nom</th><th style="width:80px">Rang</th></tr>
 ${pl.map((name,k)=>name?`<tr><td>${k+1}</td><td>${esc(name)}</td><td><select data-a="pr" data-k="${p}_${k}"><option value="">—</option>${Array.from({length:n},(_,j)=>j+1).filter(r=>+st.pr[p+'_'+k]===r||!pl.some((nm,i)=>nm&&i!==k&&+st.pr[p+'_'+i]===r)).map(r=>`<option ${+st.pr[p+'_'+k]===r?'selected':''}>${r}</option>`).join('')}</select></td></tr>`:'').join('')}</table>
-<p class="mh" style="margin:8px 0 2px">Classement de la poule</p>${R[p].map((x,k)=>x?`<div><b>${k+1}.</b> ${esc(x)}</div>`:'').join('')||'<span class="pl">—</span>'}</div>`}).join('')}</div>`},
+<p class="mh" style="margin:8px 0 2px">Classement de la poule</p>${R[p].map((x,k)=>x?`<div><b>${k+1}.</b> ${esc(x)}</div>`:'').join('')||'<span class="pl">—</span>'}</div>`}).join('')}</div>
+${V.cg(c).replace('<h2>Classement global</h2>','<h2 style="margin-top:18px">Classement global (têtes de série du tableau)</h2>')}`},
 cg(c){return`<h2>Classement global</h2><p class="hint">Ordre de mérite = têtes de série du tableau. Par défaut : les 1ers de poule, puis les 2es, etc. Aucun score ne compare deux poules : corrigez l'ordre avec ▲ ▼ selon votre jugement. Chaque place est réservée à « Poule X – position Y » : le tableau peut démarrer avant la fin de toutes les poules, les matchs déjà déterminés ne changeront pas.</p>
 <div class="ctr"><button data-a="gauto" ${st.go?'':'disabled'}>Rétablir l'ordre automatique</button></div>
 <div class="card"><table><tr><th>Rang</th><th>Nom (tête de série)</th><th>Origine</th><th class="noprint" style="width:90px">Ordre</th></tr>
-${!c.o.some(Boolean)?'':c.o.map((n,i)=>`<tr><td>${i+1}</td><td>${n?esc(n):'<span class="pl">en attente</span>'}</td><td class="pl">${esc(n?c.org[n]:c.lab[i])}</td><td class="noprint"><button data-a="mv" data-i="${i}" data-d="-1">▲</button> <button data-a="mv" data-i="${i}" data-d="1">▼</button></td></tr>`).join('')||'<tr><td colspan=4 class="pl">Saisissez d\'abord les résultats des poules.</td></tr>'}</table></div>`},
-t(c){const B=busy(c.G);return`<h2>Tableau final complet – ${c.S} places</h2><p class="hint">Cliquez sur le nom du vainqueur de chaque match (re-cliquez pour annuler). Choisissez la table quand le match démarre : il est alors surligné dans « Matchs à lancer ». Un joueur déclaré forfait perd automatiquement ses matchs suivants. BYE = exempt. Chaque perdant continue à jouer jusqu'à ce que sa place soit connue.</p>
-<div class="ctr noprint">Tableau utilisé : <select data-a="mode">${[['auto','Automatique (selon le nombre de joueurs)'],['32','Tableau 32 (≤ 32 joueurs)'],['64','Tableau 64 (33 à 64 joueurs)']].map(([v,l])=>`<option value="${v}" ${st.mode==v?'selected':''}>${l}</option>`).join('')}</select> Barrage 2es / 3es (≤ ${3*c.P.length} joueurs) : <select data-a="bar"><option value="1">Oui</option><option value="0" ${st.bar===false?'selected':''}>Non</option></select></div>
+${!c.o.some(Boolean)?'<tr><td colspan=4 class="pl">Saisissez d\'abord les résultats des poules.</td></tr>':c.o.map((n,i)=>`<tr><td>${i+1}</td><td>${n?esc(n):'<span class="pl">en attente</span>'}</td><td class="pl">${esc(n?c.org[n]:c.lab[i])}</td><td class="noprint"><button data-a="mv" data-i="${i}" data-d="-1">▲</button> <button data-a="mv" data-i="${i}" data-d="1">▼</button></td></tr>`).join('')||'<tr><td colspan=4 class="pl">Saisissez d\'abord les résultats des poules.</td></tr>'}</table></div>`},
+t(c){const g=st.tv=='g',sw=`<div class="seg noprint"><button data-a="tview" data-v="l" class="${g?'':'on'}">☰ Liste <small>saisie des résultats</small></button><button data-a="tview" data-v="g" class="${g?'on':''}">🌳 Graphique <small>arbre</small></button></div>`;const N=c.L.length,K=c.P.length,bd=barDef(N),bv=N>K&&(st.bar==null?bd:!!st.bar),fmt=`<div class="ctr noprint"><span>Barrage 2es / 3es de poule :</span><div class="seg" style="margin:0"><button data-a="bar" data-v="1" class="${bv?'on':''}">Oui</button><button data-a="bar" data-v="0" class="${bv?'':'on'}">Non</button></div><span class="pl">Par défaut : <b>${bd?'Oui':'Non'}</b> (${K} poules : barrage de ${K+1} à ${3*K} joueurs)${st.bar!=null&&N>K&&!!st.bar!==bd?' · <a href="#" data-a="bardef">revenir au défaut</a>':''}. Tableau de ${c.S} places choisi automatiquement.</span></div>`;if(st.tv=='g')return sw+fmt+V.v(c);const B=busy(c.G);return`<h2>Tableau final complet – ${c.S} places</h2>${sw}<p class="hint">Cliquez sur le nom du vainqueur de chaque match (re-cliquez pour annuler). Choisissez la table quand le match démarre : il est alors surligné dans « Matchs à lancer ». Un joueur déclaré forfait perd automatiquement ses matchs suivants. BYE = exempt. Chaque perdant continue à jouer jusqu'à ce que sa place soit connue.</p>
+${fmt}
 ${c.bar?`<div class="card">Format barrage : les 1ers de poule sont qualifiés directement (têtes de série 1 à ${c.P.length}, ordre du classement global). Le 2e de la poule i affronte le 3e de la poule i+${c.P.length/2} ; les vainqueurs complètent le tableau de ${c.S}, les perdants jouent les places ${c.S+1} à ${c.S+c.P.length}.</div>`:''}
-${c.L.length>c.S&&!c.bar?`<div class="card" style="border-color:var(--r)">⚠ ${c.L.length} joueurs : le tableau ${c.S} est trop petit, choisissez le tableau 64.</div>`:''}
+${c.bar&&N>3*K?`<div class="card" style="border-color:#e0a000">Barrage forcé avec ${N} joueurs : seuls les 3 premiers de chaque poule jouent le tableau ; les 4es (et 5es…) de poule sont classés à la suite (places ${3*K+1} et suivantes), dans l'ordre de leur rang de poule.</div>`:''}
 ${c.G.map(g=>`<div class="card"><h2 style="font-size:16px">${g.title}</h2><div class="m mh"><span>N°</span><span>Joueur A</span><span>Joueur B</span><span>Perdant</span><span>Table</span></div>
 ${g.ms.map((x,i)=>{const ok=x.A&&x.B&&!x.auto,okf=ok||x.ff;const cb=(s,n)=>`<button class="c ${x.W&&x.W===n&&(x.auto||st.w[x.id]==s)?'win':''} ${okf?'':'dis'}" ${okf&&!x.ff?`data-a="win" data-id="${x.id}" data-s="${s}"`:''}>${nm(n)}</button>`;
  return`<div class="m"><span>${i+1}</span>${cb('A',x.A)}${cb('B',x.B)}<span class="lo">${x.L===''?'':nm(x.L)}${x.ff?' <small>(forfait)</small>':''}</span><span>${ok&&!x.W?tsel(x,B):''}</span></div>`}).join('')}</div>`).join('')}`},
 v(c){const main=c.G.filter(g=>g.off==0),fin=main[main.length-1].ms[0],pf=c.G.find(g=>g.off==2&&g.m==2).ms[0];
- return`<h2>Vue graphique – tableau principal ${c.S}</h2><p class="hint">Lecture seule. Les résultats se saisissent dans l'onglet Tableau.</p>
+ return`<h2>Vue graphique – tableau principal ${c.S}</h2><p class="hint">Lecture seule. Les résultats se saisissent dans l'affichage Liste.</p>
 <div class="tree">${main.map(g=>`<div class="col"><h3>${g.title.replace(' (Tour 1)','')}</h3>${g.ms.map(x=>`<div class="bx"><div class="${x.W&&x.W===x.A?'w':''}">${nm(x.A)}</div><div class="${x.W&&x.W===x.B?'w':''}">${nm(x.B)}</div></div>`).join('')}</div>`).join('')}
 <div class="col"><h3>Champion</h3><div class="champ">🏆<br>${fin.W?esc(fin.W):'…'}</div></div></div>
 <div class="card" style="max-width:340px;margin-top:14px"><h2 style="font-size:15px">Petite finale (3ème / 4ème)</h2><div class="bx"><div class="${pf.W&&pf.W===pf.A?'w':''}">${nm(pf.A)}</div><div class="${pf.W&&pf.W===pf.B?'w':''}">${nm(pf.B)}</div></div>
 <p style="margin:8px 0 0">🥉 3ème : <b>${nm(pf.W)}</b> · 4ème : ${nm(pf.L)}</p></div>`},
 ml(c){const PT={};st.players.forEach(p=>{const n=p.n.trim();if(!n)return;const m=st.tm&&st.tm[n];if(m)PT[n]=Math.floor(m.reduce((s,x)=>s+rOf(x),0)/2/100);else if(p.r!==''&&!isNaN(+p.r))PT[n]=Math.floor(+p.r/100)});
- const cl=n=>PT[n]!=null?` <small class="pl">(${PT[n]})</small>`:'',ec=(a,b)=>PT[a]==null||PT[b]==null?'<span class="pl">—</span>':(d=>d?`<b>${d}</b> classement${d>1?'s':''}`:'même classement')(Math.abs(PT[a]-PT[b]));
+ const cl=n=>PT[n]!=null?` <small class="pl">(${PT[n]})</small>`:'',ec=(a,b)=>PT[a]==null||PT[b]==null?'<span class="pl">—</span>':(d=>d?`<b>${d}</b> classement${d>1?'s':''}`:'aucun')(Math.abs(PT[a]-PT[b]));
  const l=toLaunch(c.G),B=busy(c.G),free=[];for(let t=1;t<=NT;t++)if(!B[t])free.push(t);
- return`<h2>Matchs à lancer</h2><p class="hint">Matchs prêts, dans l'ordre où les lancer (tours les plus avancés dans le tableau d'abord, finales en dernier). Choisissez une table pour lancer un match ; elle se libère dès que le vainqueur est saisi. ⏱ = durée depuis le lancement (orange à 20 min, rouge à 30 min). La table d'une poule non terminée (poule 3 → table 3) reste occupée tant que tous les rangs de la poule ne sont pas saisis.</p>
-<div class="card"><b>Tables :</b> <div class="tables">${Array.from({length:NT},(_,k)=>{const t=k+1,x=B[t];return`<div class="tbl ${x?'occ':''}"><b>Table ${t}</b><br>${x?(x.pool?'Poule '+x.pool+' en cours':esc(x.A)+' – '+esc(x.B)+'<br>'+dur(x.id)+(x.cf?'<br><b style="color:var(--r)">⚠ Poule '+x.cf+' pas finie</b>':'')):'Libre'}</div>`}).join('')}</div>
+ return`<h2>Matchs à lancer</h2><p class="hint">Matchs prêts, dans l'ordre où les lancer (tours les plus avancés dans le tableau d'abord, finales en dernier). Choisissez une table pour lancer un match ; elle se libère dès que le vainqueur est saisi. ⏱ = durée depuis le lancement (orange à 20 min, rouge à 30 min). Le bouton « Indispo » d'une table la retire des tables proposées (« Réactiver » pour la remettre). La table d'une poule non terminée (poule 3 → table 3) reste occupée tant que tous les rangs de la poule ne sont pas saisis.</p>
+<div class="card"><b>Tables :</b> <div class="tables">${Array.from({length:NT},(_,k)=>{const t=k+1,x=B[t];const of=st.off[t];return`<div class="tbl ${of?'hs':x?'occ':''}"><b>Table ${t}</b><button class="tog noprint" data-a="toff" data-t="${t}" title="${of?'Remettre la table en service':'Indiquer que la table n\'est plus disponible'}">${of?'Réactiver':'Indispo'}</button><br>${x&&!x.off?(x.pool?'Poule '+x.pool+' en cours':esc(x.A)+' – '+esc(x.B)+'<br>'+dur(x.id)+(x.cf?'<br><b style="color:var(--r)">⚠ Poule '+x.cf+' pas finie</b>':'')+(x.co?'<br><b style="color:var(--r)">⚠ Table indisponible</b>':'')):of?'⛔ Indisponible':'Libre'}</div>`}).join('')}</div>
 <p style="margin:8px 0 0">${free.length?`Tables libres : <b>${free.join(', ')}</b>`:'Aucune table libre.'}</p></div>
 <div class="card"><table><tr><th>#</th><th>Type de match</th><th>Joueur A</th><th>Joueur B</th><th>Écart</th><th style="width:120px">Table</th><th class="noprint" style="width:96px">Vainqueur</th></tr>${l.map((m,i)=>`<tr class="${st.tb[m.x.id]?'lch':''}"><td>${i+1}</td><td>${m.t}</td><td>${esc(m.x.A)}${cl(m.x.A)}</td><td>${esc(m.x.B)}${cl(m.x.B)}</td><td>${ec(m.x.A,m.x.B)}</td><td>${tsel(m.x,B)} ${dur(m.x.id)}</td><td class="noprint" style="white-space:nowrap"><button data-a="win" data-id="${m.x.id}" data-s="A">A</button> <button data-a="win" data-id="${m.x.id}" data-s="B">B</button></td></tr>`).join('')||'<tr><td colspan=7 class="pl">Aucun match prêt pour le moment.</td></tr>'}</table></div>`},
-fo(c){return`<h2>Forfaits (départ / blessure)</h2><p class="hint">Un joueur déclaré parti ou blessé perd automatiquement tous ses matchs de tableau non encore joués (son adversaire est déclaré vainqueur). Les résultats déjà saisis sont conservés.</p>
-<div class="card"><table><tr><th>Joueur</th><th style="width:200px">État</th></tr>${c.L.map(n=>`<tr class="${st.ab[n]?'lch':''}"><td>${esc(n)}</td><td><select data-a="ab" data-n="${esc(n)}">${[['','Présent'],['Parti','Parti'],['Blessé','Blessé']].map(([v,l])=>`<option value="${v}" ${(st.ab[n]||'')==v?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan=2 class="pl">Aucun joueur.</td></tr>'}</table></div>`},
-pa(c){const r=finalRank(c.G).map((n,i)=>({n,i})).filter(x=>x.n&&x.n!=='BYE'),done=!progress(c).left,pod=[1,0,2].map(k=>r.find(x=>x.i==k));
- return`<div class="ctr noprint"><button class="pri" data-a="prtpa">Imprimer le palmarès</button><span class="pl">${done?'Tournoi terminé.':'Tournoi en cours : palmarès provisoire.'}</span></div>
-<div class="card" style="text-align:center"><h2 style="font-size:24px">🏓 Palmarès du tournoi</h2><p class="hint" style="margin:0">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${c.L.length} participants</p>
-<div class="pod">${pod.map((x,k)=>`<div class="p${[2,1,3][k]}"><span>${['🥈','🥇','🥉'][k]}</span>${x?esc(x.n):'…'}<br><small>${[2,1,3][k]}${k==1?'er':'e'}</small></div>`).join('')}</div></div>
-<div class="card"><h2 style="font-size:16px">Classement complet</h2><div class="pal">${r.map(x=>`<div><b>${x.i+1}</b>${esc(x.n)}${st.ab[x.n]?` <small class="pl">(${st.ab[x.n].toLowerCase()})</small>`:''}<span class="pl" style="float:right">${PTS[x.i]??1} pts</span></div>`).join('')||'<span class="pl">Aucun résultat pour le moment.</span>'}</div></div>`},
 st(c){const pts={},seed={};st.players.forEach((p,i)=>{const n=p.n.trim();if(n){pts[n]=+p.r||0;seed[n]=Object.keys(seed).length+1}});
  const M=[];c.G.forEach(g=>g.ms.forEach(x=>{if(x.W&&!x.auto&&x.A!=='BYE'&&x.B!=='BYE')M.push({t:g.title,W:x.W,L:x.L,d:pts[x.L]-pts[x.W],dur:st.ts[x.id]&&st.te[x.id]?st.te[x.id]-st.ts[x.id]:null})}));
  const perf=M.filter(m=>m.d>0).sort((a,b)=>b.d-a.d),D=M.filter(m=>m.dur!=null).sort((a,b)=>b.dur-a.dur),mn=v=>Math.round(v/60000)+' min';
@@ -367,9 +360,14 @@ ${(()=>{const up=ev.filter(x=>x.g>0)[0],pc={};perf.forEach(m=>pc[m.W]=(pc[m.W]||
 <div class="card"><h2 style="font-size:16px">📉 Plus fortes baisses</h2><table><tr><th>Joueur</th><th>Initial</th><th>Final</th><th>Écart</th></tr>${row(ev.filter(x=>x.g<0).reverse().slice(0,10).map(x=>`<tr><td>${esc(x.n)}</td><td>${x.s}</td><td>${x.f}</td><td>${sg(x.g)}</td></tr>`).join(''),'Classement final pas encore connu.')}</table></div>
 </div>
 <div class="card"><h2 style="font-size:16px">Classement initial → final (tous les joueurs)</h2><table><tr><th>Final</th><th>Joueur</th><th>Points</th><th>Initial</th><th>Évolution</th></tr>${row(ev.slice().sort((a,b)=>a.f-b.f).map(x=>`<tr><td>${x.f}</td><td>${esc(x.n)}</td><td>${pts[x.n]||''}</td><td>${x.s}</td><td>${sg(x.g)}</td></tr>`).join(''),'Aucune place finale connue pour le moment.')}</table></div>`},
-cf(c){const r=finalRank(c.G),nm0=(AN.name||'').trim();return`<h2>Classement final du tournoi</h2><p class="hint">Se met à jour au fil des résultats.</p>
-<div class="ctr noprint"><button class="pri" data-a="anapply">Reporter dans le classement annuel</button><span class="pl">Tournoi : <b>${nm0?esc(nm0):'(nom à saisir dans Classement annuel, sinon date du jour)'}</b>${st.dbl?' · double : chaque joueur reçoit les points de son équipe':''}</span></div>
-<div class="card"><table><tr><th style="width:70px">Rang</th><th>Nom</th><th style="width:90px">Points</th></tr>${r.map((n,i)=>n==='BYE'?'':`<tr class="${i<3?'p1':''}"><td>${i+1}</td><td>${nm(n||'')}</td><td>${n&&n!=='BYE'?PTS[i]??1:''}</td></tr>`).join('')}</table></div>`}};
+cf(c){const r=finalRank(c.G),nm0=(AN.name||'').trim(),R=r.map((n,i)=>({n,i})).filter(x=>x.n&&x.n!=='BYE'),done=!progress(c).left,pod=[1,0,2].map(k=>R.find(x=>x.i==k)),pv=st.cv=='p',clb=n=>{if(st.tm&&st.tm[n])return[...new Set(st.tm[n].map(m=>m.c||(AN.players.find(q=>nk(q.n)==nk(m.n))||{}).club||'').filter(Boolean))].join(' / ');const p=st.players.find(x=>x.n.trim()===n);return(p&&p.c)||(AN.players.find(q=>nk(q.n)==nk(n))||{}).club||''},fo=x=>st.ab[x.n]?` <small class="pl">(${st.ab[x.n].toLowerCase()})</small>`:'';
+ const sw=`<div class="seg noprint"><button data-a="cview" data-v="c" class="${pv?'':'on'}">📋 Classement</button><button data-a="cview" data-v="p" class="${pv?'on':''}">🏆 Palmarès</button></div>`;
+ const bar=`<div class="ctr noprint"><button class="pri" data-a="anapply">Reporter dans le classement annuel</button><button data-a="prtcf">Imprimer le palmarès</button><span class="pl"><label>Nom du tournoi : <input type="text" data-an="name" value="${esc(AN.name)}" placeholder="ex. Noël 2026 (sinon date du jour)" style="width:230px"></label> ${done?'Tournoi terminé.':'Tournoi en cours : classement provisoire.'}${st.dbl?' · double : chaque joueur reçoit les points de son équipe':''}</span></div>`;
+ const pal=`<div class="card" style="text-align:center"><h2 style="font-size:24px">🏓 Palmarès${nm0?' – '+esc(nm0):' du tournoi'}</h2><p class="hint" style="margin:0">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${c.L.length} ${st.dbl?'équipes':'participants'}</p>
+<div class="pod">${pod.map((x,k)=>`<div class="p${[2,1,3][k]}"><span>${['🥈','🥇','🥉'][k]}</span>${x?esc(x.n):'…'}<br><small>${[2,1,3][k]}${k==1?'er':'e'}</small></div>`).join('')}</div></div>
+<div class="card"><h2 style="font-size:16px">Classement complet</h2><div class="pal">${R.map(x=>`<div><b>${x.i+1}</b>${esc(x.n)}${!st.dbl&&clb(x.n)?` <small class="pl">· ${esc(clb(x.n))}</small>`:''}${fo(x)}<span class="pl" style="float:right">${PTS[x.i]??1} pts</span></div>`).join('')||'<span class="pl">Aucun résultat pour le moment.</span>'}</div></div>`;
+ const tbl=`<div class="card"><table><tr><th style="width:70px">Rang</th><th>Nom</th>${st.dbl?'':'<th>Club</th>'}<th style="width:90px">Points</th></tr>${R.map(x=>`<tr class="${x.i<3?'p1':''}"><td>${x.i+1}</td><td>${esc(x.n)}${fo(x)}</td>${st.dbl?'':`<td class="pl">${esc(clb(x.n))}</td>`}<td>${PTS[x.i]??1}</td></tr>`).join('')||'<tr><td colspan=${st.dbl?3:4} class="pl">Aucun résultat pour le moment.</td></tr>'}</table></div>`;
+ return`<h2>Classement final du tournoi</h2>${sw}${bar}${pv?pal:tbl}`}};
 /* Changement de nom : un simple renommage (correction de faute) garde les résultats ; sinon les matchs concernés sont réinitialisés. Pas de re-rendu si rien n'a changé (ne casse pas le clic / Tab suivant). */
 let fsnap=null,fold='';document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.f=='n'){fsnap=sig();fold=e.target.defaultValue.trim()}});
 document.addEventListener('change',e=>{const t=e.target;if(!(t.dataset&&t.dataset.f=='n'&&fsnap))return;const nw=t.value.trim(),L=names();
@@ -384,23 +382,27 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.ans!==undefined){t.checked?AN.sel[t.dataset.ans]=true:(delete AN.sel[t.dataset.ans],AN.pairs.forEach(p=>p.forEach((x,k)=>{if(x===t.dataset.ans)p[k]=''})));anSave();view();return}
   if(t.id=='xfile'&&t.files[0]){const f=new FileReader();f.onload=()=>{try{if(typeof XLSX=='undefined')throw'lib';anImport(new Uint8Array(f.result));tab='an';view()}catch(x){alert(x==='lib'?'Bibliothèque Excel non chargée (connexion Internet requise).':'Fichier Excel invalide : une colonne « Nom du joueur » est requise.')}};f.readAsArrayBuffer(t.files[0]);t.value='';return}
 });
-document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a,snap=/^(pr|ab|tb|mode|bar)$/.test(a)?sig():null,sv=(k)=>{if(snap)prune(snap);save(k)};
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a,snap=/^(pr|ab|tb)$/.test(a)?sig():null,sv=(k)=>{if(snap)prune(snap);save(k)};
  if(a=='pr'){t.value?st.pr[t.dataset.k]=+t.value:delete st.pr[t.dataset.k];if(t.value)deduce(+t.dataset.k.split('_')[0]);sv();view()}
  if(a=='tb'){const id=t.dataset.id;t.value?(st.tb[id]=+t.value,st.l[id]=true,st.ts[id]=st.ts[id]||Date.now()):(delete st.tb[id],delete st.l[id],delete st.ts[id]);sv();view()}
  if(a=='ab'){t.value?st.ab[t.dataset.n]=t.value:delete st.ab[t.dataset.n];sv();view()}
- if((a=='mode'||a=='bar')&&Object.keys(st.w).length&&!confirm('Changer le format du tableau peut effacer des résultats déjà saisis dans le tableau.\n(Le bouton Annuler permet de revenir en arrière.)\n\nContinuer ?')){view();return}
- if(a=='mode'){st.mode=t.value;sv();view()}
- if(a=='bar'){st.bar=t.value=='1';sv();view()}
- if(a=='np'){const v=+t.value;if(hasRes()&&!confirm('Le tournoi est déjà en cours.\nPasser à '+v+' poules recompose les poules et efface les résultats des poules et du tableau (tables, vainqueurs, ordre global).\nLes forfaits sont conservés. Le bouton Annuler permet de revenir en arrière.\n\nContinuer ?')){view();return}
-  st.np=v;st.pr={};st.go=null;st.w={};st.l={};st.tb={};st.ts={};st.te={};sv();view()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName=='SELECT')return;const a=b.dataset.a,d=b.dataset,snap=/^(win|mv|gauto)$/.test(a)?sig():null;
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName=='SELECT')return;const a=b.dataset.a,d=b.dataset,snap=/^(win|mv|gauto|bar|bardef)$/.test(a)?sig():null;
  if(a=='undo')return undo();
  if(a=='hist')return showHist();
  if(a=='hres'){const H=hist()[+d.i];if(H&&confirm('Restaurer la sauvegarde du '+new Date(H.t).toLocaleString('fr-FR')+' ?\n(Annulable avec le bouton Annuler)')){backup();st=fix(JSON.parse(H.s));save();hdlg.close();view()}return}
  if(a=='hnow'){backup();showHist();return}
- if(a=='prtpa'){tab='pa';view();return print()}
+ if(a=='prtcf'){tab='cf';const o=st.cv;st.cv='p';view();print();st.cv=o;view();return}
  if(a=='tab'){tab=d.k;view();scrollTo(0,0);return}
  if(a=='help')return dlg.showModal?dlg.showModal():alert(dlg.innerText);
+  if(a=='np'){const v=+d.v;if(v==NPl())return;if(hasRes()&&!confirm('Le tournoi est déjà en cours.\nPasser à '+v+' poules recompose les poules et efface les résultats des poules et du tableau (tables, vainqueurs, ordre global).\nLes forfaits sont conservés. Le bouton Annuler permet de revenir en arrière.\n\nContinuer ?')){view();return}
+  st.np=v;st.pr={};st.go=null;st.w={};st.l={};st.tb={};st.ts={};st.te={};save();view();return}
+  if(a=='cview'){st.cv=d.v;try{localStorage.setItem('tt-state',JSON.stringify(st))}catch(x){}view();return}
+  if(a=='bar'||a=='bardef'){e.preventDefault();const N=names().length,nv=a=='bardef'?undefined:d.v=='1';if(nv!==undefined&&N<=NPl()){alert('Barrage impossible : il faut plus de '+NPl()+' joueurs (au moins 2 par poule).');return}
+   if((nv===undefined?barDef(N):nv)===useBar(N)&&a=='bar'){st.bar=nv;prune(snap);save();view();return}
+   if(Object.keys(st.w).length&&!confirm('Changer le format du tableau peut effacer des résultats déjà saisis dans le tableau.\n(Le bouton Annuler permet de revenir en arrière.)\n\nContinuer ?'))return;st.bar=nv}
+  if(a=='toff'){const k=d.t;st.off[k]?delete st.off[k]:st.off[k]=true;save();view();return}
+  if(a=='tview'){st.tv=d.v;save();view();return}
   if(a=='animp')return repoAsk();
   if(a=='impfile'){idlg.close();return $('#xfile').click()}
   if(a=='imprepo'){idlg.close();if(typeof XLSX=='undefined'){alert('Bibliothèque Excel non chargée (connexion Internet requise).');return}
@@ -416,28 +418,31 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
    if(!confirm((names().length?'La liste actuelle'+(hasRes()?' et tous les résultats saisis':'')+' sera remplacée.\n':'')+AN.pairs.length+' équipe(s) envoyée(s) dans « Joueurs ». Continuer ?'))return;
    backup();st=teamsToPlayers(AN.pairs,pool);save();tab='j';view();return}
   if(a=='anall'){AN.sel={};if(d.v=='1')AN.players.forEach(p=>AN.sel[p.n]=true);else{const S=new Set((AN.extra||[]).map(p=>p.n));AN.pairs.forEach(p=>p.forEach((x,k)=>{if(x&&!S.has(x))p[k]=''}))}anSave();view();return}
-  if(a=='anuse'){if(AN.dbl){alert('Format double : composez les équipes dans l\'onglet Équipes.');return}const L=AN.players.filter(p=>AN.sel[p.n]).sort((x,y)=>(+y.r||0)-(+x.r||0)).slice(0,64);
-   if(!confirm((names().length?'La liste actuelle des joueurs'+(hasRes()?' et tous les résultats saisis':'')+' sera remplacée.\n':'')+L.length+' joueur(s) envoyé(s) dans « Joueurs », triés par classement FFTT. Continuer ?'))return;
-   backup();st=fix(Object.assign(blank(),{np:st.np,bar:st.bar,mode:st.mode}));st.players=L.map(p=>({n:p.n,r:p.r===''?'':String(p.r),c:p.club||''})).concat(Array.from({length:64-L.length},()=>({n:'',r:''})));tab='j'}
+  if(a=='anuse'){if(AN.dbl){alert('Format double : composez les équipes dans l\'onglet Équipes.');return}
+   /* Joueurs cochés + joueurs ajoutés à la main dans « Joueurs » (absents du classement annuel), conservés. */
+   const K=new Set(AN.players.map(p=>nk(p.n))),man=(st.dbl?[]:st.players).filter(p=>p.n.trim()&&!K.has(nk(p.n))).map(p=>({n:p.n.trim(),r:p.r,c:p.c||''}));
+   const L=AN.players.filter(p=>AN.sel[p.n]).map(p=>({n:p.n,r:p.r===''||p.r==null?'':String(p.r),c:p.club||''})).concat(man).sort((x,y)=>(+y.r||0)-(+x.r||0)).slice(0,64);
+   if(!confirm((names().length?'La liste actuelle des joueurs'+(hasRes()?' et tous les résultats saisis':'')+' sera remplacée.\n':'')+L.length+' joueur(s) envoyé(s) dans « Joueurs », triés par classement FFTT'+(man.length?' (dont '+man.length+' ajouté(s) à la main, conservé(s) : '+man.map(p=>p.n).join(', ')+')':'')+'. Continuer ?'))return;
+   const ab={};Object.keys(st.ab).forEach(n=>{if(L.some(p=>p.n===n))ab[n]=st.ab[n]});
+   backup();st=fix(Object.assign(blank(),{np:st.np,tv:st.tv}));st.ab=ab;st.players=L.concat(Array.from({length:64-L.length},()=>({n:'',r:''})));tab='j'}
  if(a=='demo'){const D=!!AN.dbl,v=prompt('Nombre '+(D?'d\'équipes':'de joueurs')+' pour la démo (2 à 64) ?\nLe tournoi actuel sera remplacé.','16');if(v===null)return;const nt=Math.round(+v);if(!(nt>=2&&nt<=64)){alert('Saisissez un nombre entre 2 et 64.');return}const n=D?2*nt:nt;
   const F=['Lucas','Hugo','Léa','Emma','Nathan','Chloé','Louis','Manon','Jules','Camille','Arthur','Inès','Tom','Sarah','Paul','Zoé','Théo','Lina','Noah','Julie','Adam','Clara','Gabriel','Alice'],N=['Martin','Bernard','Dubois','Thomas','Robert','Richard','Petit','Durand','Leroy','Moreau','Simon','Laurent','Lefebvre','Michel','Garcia','David','Bertrand','Roux','Vincent','Fournier','Morel','Girard','Andre','Mercier'],used=new Set(AN.players.map(p=>p.n)),P=[];
   /* Classement annuel importé : on coche au hasard n joueurs connus (tous si n est supérieur), le reste est complété par des joueurs fictifs. */
   if(AN.players.length){const K=AN.players.slice().sort(()=>Math.random()-.5).slice(0,n);K.forEach(p=>{P.push({n:p.n,r:p.r===''||isNaN(+p.r)?'500':String(+p.r),c:p.club||'',club:p.club||''})})}
   while(P.length<n){const nm=F[Math.random()*F.length|0]+' '+N[Math.random()*N.length|0];if(used.has(nm))continue;used.add(nm);P.push({n:nm,r:String(500+Math.floor(Math.random()*2500))})}
   if(D){const S=P.slice().sort(()=>Math.random()-.5),pairs=[];for(let k=0;k<S.length;k+=2)pairs.push([S[k].n,S[k+1].n]);backup();st=teamsToPlayers(pairs,P);save();tab='j';view();return}
-  P.sort((x,y)=>+y.r-+x.r);backup();const keep={np:st.np,bar:st.bar,mode:st.mode};st=Object.assign(blank(),keep);st.players=P.concat(Array.from({length:64-n},()=>({n:'',r:''})));save();tab='j';view();return}
+  P.sort((x,y)=>+y.r-+x.r);backup();const keep={np:st.np};st=Object.assign(blank(),keep);st.players=P.concat(Array.from({length:64-n},()=>({n:'',r:''})));save();tab='j';view();return}
  if(a=='reset'){if(!confirm('Tout réinitialiser ?\n\nSeront effacés de ce navigateur : le tournoi en cours, le classement annuel importé, les sauvegardes automatiques et l\'historique Annuler.\n\nPensez à exporter le classement annuel avant si besoin. Cette action est définitive.'))return;
   ['tt-state','tt-annual','tt-hist'].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('tt-undo');location.reload();return}
- if(a=='new'){if(confirm('Effacer tout le tournoi et repartir à zéro ?\n(Une sauvegarde est faite avant, et le bouton Annuler permet de revenir en arrière.)')){backup();st=blank();save();tab='j';view()}return}
+ if(a=='new'){if(confirm('Effacer tout le tournoi et repartir à zéro ?\n(Une sauvegarde est faite avant, et le bouton Annuler permet de revenir en arrière.)')){backup();st=fix(Object.assign(blank(),{np:st.np,tv:st.tv}));save();tab='j';view()}return}
  if(a=='sort'){if(hasRes()&&!confirm('Trier la liste efface tous les résultats saisis (poules, tableau, tables). Continuer ?'))return;const L=st.players.filter(p=>p.n.trim());L.sort((x,y)=>(+y.r||0)-(+x.r||0));st.players=L.concat(Array.from({length:64-L.length},()=>({n:'',r:''})));st.go=null;st.pr={};st.w={};st.l={};st.tb={};st.ts={};st.te={}}
- if(a=='clr'){if(!confirm('Vider la liste des joueurs et tous les résultats ?'))return;st=fix(Object.assign(blank(),{np:st.np,bar:st.bar,mode:st.mode}))}
+ if(a=='clr'){if(!confirm('Vider la liste des joueurs et tous les résultats ?'))return;st=fix(Object.assign(blank(),{np:st.np}))}
  if(a=='del'){const i=+d.i,n=st.players[i].n.trim();
-  if(hasRes()){if(!confirm('Le tournoi est déjà en cours.\nSupprimer « '+n+' » décale les seeds suivants : les poules sont recomposées et les résultats des poules et du tableau sont effacés (tables, vainqueurs, ordre global).\nPour un joueur qui abandonne, préférez l\'onglet Forfaits.\nLe bouton Annuler permet de revenir en arrière.\n\nSupprimer quand même ?'))return;st.pr={};st.go=null;st.w={};st.l={};st.tb={};st.ts={};st.te={}}
+  if(hasRes()){if(!confirm('Le tournoi est déjà en cours.\nSupprimer « '+n+' » décale les seeds suivants : les poules sont recomposées et les résultats des poules et du tableau sont effacés (tables, vainqueurs, ordre global).\nPour un joueur qui abandonne, utilisez plutôt la colonne Forfait.\nLe bouton Annuler permet de revenir en arrière.\n\nSupprimer quand même ?'))return;st.pr={};st.go=null;st.w={};st.l={};st.tb={};st.ts={};st.te={}}
   else if(n&&!confirm('Supprimer « '+n+' » de la liste ?'))return;
   st.players.splice(i,1);st.players.push({n:'',r:''});if(n)delete st.ab[n]}
  if(a=='gauto')st.go=null;
  if(a=='mv'){const o=ctx().o,i=+d.i,j=i+ +d.d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];st.go=o}
- if(a=='lnch'){st.l[d.id]?delete st.l[d.id]:st.l[d.id]=true}
  if(a=='win'){const x=d.id;st.w[x]===d.s?delete st.w[x]:(st.w[x]=d.s,delete st.tb[x],delete st.l[x],st.ts[x]&&(st.te[x]=Date.now()));
   if(!st.w[x]){delete st.te[x];delete st.ts[x]}}
  if(snap)prune(snap);save();view()});
