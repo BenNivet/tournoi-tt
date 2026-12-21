@@ -580,7 +580,8 @@ function liveData(){const c=ctx();infos(c);const B=busy(c.G),L=toLaunch(c.G),ti=
  for(let t=1;t<=NT;t++){const x=B[t];T.push(!x?{t,s:'free'}:x.off?{t,s:'off'}:x.pool?{t,s:'pool',p:x.pool}:{t,s:'m',a:pj(x.A),b:pj(x.B),ts:st.ts[x.id]||0,k:ti[x.id]||''})}
  const PL=[],ix={},ref=n=>!n?-1:n==='BYE'?-2:(ix[n]!=null?ix[n]:(ix[n]=PL.push(pj(n))-1));
  const Gs=c.G.filter(g=>g.ms.some(x=>x.A!=='BYE'&&x.B!=='BYE')).map(g=>({t:g.title.replace(' (Tour 1)',''),z:g.off<0?0:g.off<c.S?1:2,m:g.ms.filter(x=>x.A!=='BYE'&&x.B!=='BYE').map(x=>[ref(x.A),ref(x.B),x.W?(x.W===x.A?1:2):0,st.tb[x.id]||0])}));
- return{name:(AN.name||'').trim(),u:Date.now(),T,PL,all:c.L.slice().sort((a,b)=>a.localeCompare(b,'fr')),G:Gs,S:c.S,N:c.L.length,next:L.filter(m=>!st.tb[m.x.id]).slice(0,12).map(m=>({a:pj(m.x.A),b:pj(m.x.B),k:ti[m.x.id]}))}}
+ const CF=finalRank(c.G).map((n,i)=>n&&n!=='BYE'?[i+1,ref(n),PTS[i]??1,st.ab[n]?1:0]:null).filter(Boolean);
+ return{name:(AN.name||'').trim(),u:Date.now(),T,PL,CF,done:!progress(c).left,all:c.L.slice().sort((a,b)=>a.localeCompare(b,'fr')),G:Gs,S:c.S,N:c.L.length,next:L.filter(m=>!st.tb[m.x.id]).slice(0,12).map(m=>({a:pj(m.x.A),b:pj(m.x.B),k:ti[m.x.id]}))}}
 let lvTimer=null,lvLast='';
 function livePush(force){if(!LV.on||!LV.url)return;clearTimeout(lvTimer);lvTimer=setTimeout(()=>{let d;try{d=liveData()}catch(e){return}
   const j=JSON.stringify(Object.assign({},d,{u:0}));if(j===lvLast&&!force)return;lvLast=j;
@@ -617,7 +618,9 @@ function liveInit(){document.body.classList.add('live');document.querySelector('
  const pn=p=>p?`${p.s?`<span class="sd">${p.s}</span>`:''}${esc(p.n)}${p.r!=null?` <small class="pl">(${p.r})</small>`:''}`:'';
  const hit=p=>me&&p&&p.n===me;
  let vw=localStorage.getItem('tt-lvv')||'t';
- const tabsH=()=>`<div class="seg"><button data-lvv="t" class="${vw=='t'?'on':''}">🏓 Tables</button><button data-lvv="g" class="${vw=='g'?'on':''}">🏆 Tableau</button></div>`;
+ const tabsH=()=>`<div class="seg"><button data-lvv="t" class="${vw=='t'?'on':''}">🏓 Tables</button><button data-lvv="g" class="${vw=='g'?'on':''}">🏆 Tableau</button><button data-lvv="c" class="${vw=='c'?'on':''}">🥇 Classement</button></div>`;
+ const ranking=()=>{if(!D.CF)return'<div class="card pl">Classement non disponible (mettez à jour la page de l\'organisateur).</div>';
+  return`<div class="card"><p class="hint" style="margin:0 0 6px">${D.done?'Tournoi terminé : classement définitif.':'Tournoi en cours : classement provisoire (places déjà connues).'}</p><table><tr><th style="width:60px">Place</th><th>Joueur</th><th style="width:70px">Points</th></tr>${D.CF.map(([r,i,pt,f])=>`<tr class="${hit(D.PL[i])?'lch':''}"><td>${r<=3?['🥇','🥈','🥉'][r-1]:r}</td><td>${pn(D.PL[i])}${f?' <small class="pl">(forfait)</small>':''}</td><td><b>${+pt}</b></td></tr>`).join('')||'<tr><td colspan=3 class="pl">Aucune place connue pour le moment.</td></tr>'}</table></div>`};
  const bracket=()=>{if(!D.G)return'<div class="card pl">Tableau non disponible (mettez à jour la page de l\'organisateur).</div>';
   const P=i=>i==-2?'<span class="bye">BYE</span>':i<0?'<span class="pl">…</span>':pn(D.PL[i]),hp=i=>i>=0&&hit(D.PL[i]);
   const G=D.G;
@@ -626,7 +629,7 @@ function liveInit(){document.body.classList.add('live');document.querySelector('
   const ag=Math.round((Date.now()-D.u)/1000),mine=D.T.filter(t=>t.s=='m'&&(hit(t.a)||hit(t.b)));
   $('#main').innerHTML=`<h2>${esc(D.name||'Tournoi de tennis de table')}</h2><p class="hint">Mis à jour ${ag<60?'il y a '+ag+' s':'à '+new Date(D.u).toLocaleTimeString('fr-FR')}${err?' · <b style="color:var(--r)">connexion perdue</b>':''}. Actualisation automatique.</p>${tabsH()}
 <div class="card"><label>Mon nom : <select id="lvme" style="width:auto;min-width:220px"><option value="">— Choisir mon nom —</option>${(D.all||D.PL.map(p=>p.n)).map(n=>`<option value="${esc(n)}" ${n===me?'selected':''}>${esc(n)}</option>`).join('')}</select></label>${mine.length?mine.map(t=>`<p style="margin:8px 0 0;font-size:18px">👉 <b>Table ${t.t}</b> : ${pn(t.a)} – ${pn(t.b)}</p>`).join(''):''}${me&&!mine.length&&D.next.some(m=>hit(m.a)||hit(m.b))?'<p style="margin:8px 0 0">⏳ Votre prochain match est dans la liste d\'attente.</p>':''}</div>
-${vw=='g'?bracket():`<div class="card"><b>Tables</b><div class="tables">${D.T.map(t=>`<div class="tbl ${t.s=='off'?'hs':t.s=='free'?'':'occ'}" ${t.s=='m'&&(hit(t.a)||hit(t.b))?'style="outline:3px solid #e0a000"':''}><b>Table ${t.t}</b><br>${t.s=='free'?'Libre':t.s=='off'?'⛔ Indisponible':t.s=='pool'?'Poule '+(+t.p)+' en cours':`${pn(t.a)}<br>${pn(t.b)}<br><small class="pl">${esc(t.k)}</small> ${t.ts?`<span class="dur" data-ts="${t.ts}"></span>`:''}`}</div>`).join('')}</div></div>
+${vw=='c'?ranking():vw=='g'?bracket():`<div class="card"><b>Tables</b><div class="tables">${D.T.map(t=>`<div class="tbl ${t.s=='off'?'hs':t.s=='free'?'':'occ'}" ${t.s=='m'&&(hit(t.a)||hit(t.b))?'style="outline:3px solid #e0a000"':''}><b>Table ${t.t}</b><br>${t.s=='free'?'Libre':t.s=='off'?'⛔ Indisponible':t.s=='pool'?'Poule '+(+t.p)+' en cours':`${pn(t.a)}<br>${pn(t.b)}<br><small class="pl">${esc(t.k)}</small> ${t.ts?`<span class="dur" data-ts="${t.ts}"></span>`:''}`}</div>`).join('')}</div></div>
 <div class="card"><b>Prochains matchs</b><table><tr><th>#</th><th>Match</th><th>Joueur A</th><th>Joueur B</th></tr>${D.next.map((m,i)=>`<tr ${hit(m.a)||hit(m.b)?'class="lch"':''}><td>${i+1}</td><td class="pl">${esc(m.k)}</td><td>${pn(m.a)}</td><td>${pn(m.b)}</td></tr>`).join('')||'<tr><td colspan=4 class="pl">Aucun match en attente.</td></tr>'}</table></div>`}`;
   tick();const i=$('#lvme');if(i)i.onchange=()=>{me=i.value;localStorage.setItem('tt-me',me);i.blur();draw()};document.title=D.name||'Tournoi de tennis de table'};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-lvv]');if(!b)return;vw=b.dataset.lvv;localStorage.setItem('tt-lvv',vw);draw()});
