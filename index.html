@@ -487,7 +487,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!(t.dataset&&t.datase
  if(fold&&nw&&fold!==nw&&!L.filter(x=>x===nw).slice(1).length){const re=v=>v.split('|').map(x=>x===fold?nw:x).join('|');Object.keys(fsnap).forEach(k=>fsnap[k]=re(fsnap[k]));if(st.ab[fold]){st.ab[nw]=st.ab[fold];delete st.ab[fold]}if(st.go)st.go=st.go.map(x=>x===fold?nw:x)}
  const n=prune(fsnap);fsnap=null;fold=nw;t.defaultValue=t.value;save();if(n)view();else head(ctx())});
 document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.f)head(ctx())});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.an=='name'){AN.name=t.value;anSave();return}if(t.dataset.f){st.players[+t.dataset.i][t.dataset.f]=t.value;save('in'+t.dataset.i+t.dataset.f)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.an=='name'){AN.name=t.value;anSave();livePush();return}if(t.dataset.f){st.players[+t.dataset.i][t.dataset.f]=t.value;save('in'+t.dataset.i+t.dataset.f)}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.a=='pclub'){const i=+t.dataset.i;let v=t.value;if(v=='*'){v=(prompt('Nom du club :')||'').trim();if(!v){view();return}}st.players[i].c=v;save();view();return}
   if(t.dataset.a=='andbl'){AN.dbl=t.value=='1';if(!AN.dbl&&tab=='eq')tab='an';anSave();view();return}
@@ -580,7 +580,7 @@ function liveData(){const c=ctx();infos(c);const B=busy(c.G),L=toLaunch(c.G),ti=
  for(let t=1;t<=NT;t++){const x=B[t];T.push(!x?{t,s:'free'}:x.off?{t,s:'off'}:x.pool?{t,s:'pool',p:x.pool}:{t,s:'m',a:pj(x.A),b:pj(x.B),ts:st.ts[x.id]||0,k:ti[x.id]||''})}
  const PL=[],ix={},ref=n=>!n?-1:n==='BYE'?-2:(ix[n]!=null?ix[n]:(ix[n]=PL.push(pj(n))-1));
  const Gs=c.G.filter(g=>g.ms.some(x=>x.A!=='BYE'&&x.B!=='BYE')).map(g=>({t:g.title.replace(' (Tour 1)',''),z:g.off<0?0:g.off<c.S?1:2,m:g.ms.filter(x=>x.A!=='BYE'&&x.B!=='BYE').map(x=>[ref(x.A),ref(x.B),x.W?(x.W===x.A?1:2):0,st.tb[x.id]||0])}));
- return{name:(AN.name||'').trim(),u:Date.now(),T,PL,G:Gs,S:c.S,N:c.L.length,next:L.filter(m=>!st.tb[m.x.id]).slice(0,12).map(m=>({a:pj(m.x.A),b:pj(m.x.B),k:ti[m.x.id]}))}}
+ return{name:(AN.name||'').trim(),u:Date.now(),T,PL,all:c.L.slice().sort((a,b)=>a.localeCompare(b,'fr')),G:Gs,S:c.S,N:c.L.length,next:L.filter(m=>!st.tb[m.x.id]).slice(0,12).map(m=>({a:pj(m.x.A),b:pj(m.x.B),k:ti[m.x.id]}))}}
 let lvTimer=null,lvLast='';
 function livePush(force){if(!LV.on||!LV.url)return;clearTimeout(lvTimer);lvTimer=setTimeout(()=>{let d;try{d=liveData()}catch(e){return}
   const j=JSON.stringify(Object.assign({},d,{u:0}));if(j===lvLast&&!force)return;lvLast=j;
@@ -615,22 +615,21 @@ const LIVE=(u=>u&&/^https:\/\/script\.google(usercontent)?\.com\//.test(u)?u:nul
 function liveInit(){document.body.classList.add('live');document.querySelector('header .tools').style.display='none';['#mpj','#prog'].forEach(x=>$(x).style.display='none');$('#nav').style.display='none';
  let me=localStorage.getItem('tt-me')||'',D=null,err=false;
  const pn=p=>p?`${p.s?`<span class="sd">${p.s}</span>`:''}${esc(p.n)}${p.r!=null?` <small class="pl">(${p.r})</small>`:''}`:'';
- const hit=p=>me&&p&&p.n.toLowerCase().includes(me.toLowerCase());
- let vw=localStorage.getItem('tt-lvv')||'t',zf=localStorage.getItem('tt-lvz')||'1';
+ const hit=p=>me&&p&&p.n===me;
+ let vw=localStorage.getItem('tt-lvv')||'t';
  const tabsH=()=>`<div class="seg"><button data-lvv="t" class="${vw=='t'?'on':''}">🏓 Tables</button><button data-lvv="g" class="${vw=='g'?'on':''}">🏆 Tableau</button></div>`;
  const bracket=()=>{if(!D.G)return'<div class="card pl">Tableau non disponible (mettez à jour la page de l\'organisateur).</div>';
   const P=i=>i==-2?'<span class="bye">BYE</span>':i<0?'<span class="pl">…</span>':pn(D.PL[i]),hp=i=>i>=0&&hit(D.PL[i]);
-  const G=D.G.filter(g=>zf=='all'||String(g.z)==zf||(g.z==0&&zf=='1'));
-  return`<div class="seg" style="margin-top:0">${[['1','Principal (1 à '+D.S+')'],['2','Classement ('+(D.S+1)+' à '+D.N+')'],['all','Tout']].map(([v,l])=>`<button data-lvz="${v}" class="${zf==v?'on':''}">${l}</button>`).join('')}</div>
-${G.map(g=>`<div class="card"><h2 style="font-size:15px">${esc(g.t)}</h2><table>${g.m.map(([a,b,w,t])=>`<tr ${hp(a)||hp(b)?'class="lch"':''}><td style="${w==1?'font-weight:700':''}">${w==1?'✔ ':''}${P(a)}</td><td style="width:24px;text-align:center" class="pl">–</td><td style="${w==2?'font-weight:700':''}">${w==2?'✔ ':''}${P(b)}</td><td style="width:80px" class="pl">${w?'':t?'<b style="color:var(--r)">Table '+t+'</b>':''}</td></tr>`).join('')}</table></div>`).join('')||'<div class="card pl">Aucun match.</div>'}`};
+  const G=D.G;
+  return`${G.map(g=>`<div class="card"><h2 style="font-size:15px">${esc(g.t)}</h2><table>${g.m.map(([a,b,w,t])=>`<tr ${hp(a)||hp(b)?'class="lch"':''}><td style="${w==1?'font-weight:700':''}">${w==1?'✔ ':''}${P(a)}</td><td style="width:24px;text-align:center" class="pl">–</td><td style="${w==2?'font-weight:700':''}">${w==2?'✔ ':''}${P(b)}</td><td style="width:80px" class="pl">${w?'':t?'<b style="color:var(--r)">Table '+t+'</b>':''}</td></tr>`).join('')}</table></div>`).join('')||'<div class="card pl">Aucun match.</div>'}`};
  const draw=()=>{if(!D){$('#main').innerHTML=`<div class="card pl">${err?'Impossible de lire les données. Nouvel essai dans quelques secondes…':'Chargement…'}</div>`;return}
   const ag=Math.round((Date.now()-D.u)/1000),mine=D.T.filter(t=>t.s=='m'&&(hit(t.a)||hit(t.b)));
-  $('#main').innerHTML=`<h2>${esc(D.name||'Tournoi')}</h2><p class="hint">Mis à jour ${ag<60?'il y a '+ag+' s':'à '+new Date(D.u).toLocaleTimeString('fr-FR')}${err?' · <b style="color:var(--r)">connexion perdue</b>':''}. Actualisation automatique.</p>${tabsH()}
-<div class="card"><label>Mon nom : <input type="text" id="lvme" value="${esc(me)}" placeholder="pour repérer mes matchs" style="width:220px"></label>${mine.length?mine.map(t=>`<p style="margin:8px 0 0;font-size:18px">👉 <b>Table ${t.t}</b> : ${pn(t.a)} – ${pn(t.b)}</p>`).join(''):''}${me&&!mine.length&&D.next.some(m=>hit(m.a)||hit(m.b))?'<p style="margin:8px 0 0">⏳ Votre prochain match est dans la liste d\'attente.</p>':''}</div>
+  $('#main').innerHTML=`<h2>${esc(D.name||'Tournoi de tennis de table')}</h2><p class="hint">Mis à jour ${ag<60?'il y a '+ag+' s':'à '+new Date(D.u).toLocaleTimeString('fr-FR')}${err?' · <b style="color:var(--r)">connexion perdue</b>':''}. Actualisation automatique.</p>${tabsH()}
+<div class="card"><label>Mon nom : <select id="lvme" style="width:auto;min-width:220px"><option value="">— Choisir mon nom —</option>${(D.all||D.PL.map(p=>p.n)).map(n=>`<option value="${esc(n)}" ${n===me?'selected':''}>${esc(n)}</option>`).join('')}</select></label>${mine.length?mine.map(t=>`<p style="margin:8px 0 0;font-size:18px">👉 <b>Table ${t.t}</b> : ${pn(t.a)} – ${pn(t.b)}</p>`).join(''):''}${me&&!mine.length&&D.next.some(m=>hit(m.a)||hit(m.b))?'<p style="margin:8px 0 0">⏳ Votre prochain match est dans la liste d\'attente.</p>':''}</div>
 ${vw=='g'?bracket():`<div class="card"><b>Tables</b><div class="tables">${D.T.map(t=>`<div class="tbl ${t.s=='off'?'hs':t.s=='free'?'':'occ'}" ${t.s=='m'&&(hit(t.a)||hit(t.b))?'style="outline:3px solid #e0a000"':''}><b>Table ${t.t}</b><br>${t.s=='free'?'Libre':t.s=='off'?'⛔ Indisponible':t.s=='pool'?'Poule '+(+t.p)+' en cours':`${pn(t.a)}<br>${pn(t.b)}<br><small class="pl">${esc(t.k)}</small> ${t.ts?`<span class="dur" data-ts="${t.ts}"></span>`:''}`}</div>`).join('')}</div></div>
 <div class="card"><b>Prochains matchs</b><table><tr><th>#</th><th>Match</th><th>Joueur A</th><th>Joueur B</th></tr>${D.next.map((m,i)=>`<tr ${hit(m.a)||hit(m.b)?'class="lch"':''}><td>${i+1}</td><td class="pl">${esc(m.k)}</td><td>${pn(m.a)}</td><td>${pn(m.b)}</td></tr>`).join('')||'<tr><td colspan=4 class="pl">Aucun match en attente.</td></tr>'}</table></div>`}`;
-  tick();const i=$('#lvme');if(i)i.oninput=()=>{me=i.value.trim();localStorage.setItem('tt-me',me);const p=i.selectionStart;draw();const j=$('#lvme');j.focus();j.setSelectionRange(p,p)}};
- document.addEventListener('click',e=>{const b=e.target.closest('[data-lvv],[data-lvz]');if(!b)return;if(b.dataset.lvv){vw=b.dataset.lvv;localStorage.setItem('tt-lvv',vw)}else{zf=b.dataset.lvz;localStorage.setItem('tt-lvz',zf)}draw()});
+  tick();const i=$('#lvme');if(i)i.onchange=()=>{me=i.value;localStorage.setItem('tt-me',me);i.blur();draw()};document.title=D.name||'Tournoi de tennis de table'};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-lvv]');if(!b)return;vw=b.dataset.lvv;localStorage.setItem('tt-lvv',vw);draw()});
  const poll=()=>liveGet(LIVE,d=>{if(d&&d.T){D=d;err=false}else err=true;if(document.activeElement&&document.activeElement.id=='lvme')return;draw()});
  draw();poll();setInterval(poll,10000)}
 if(LIVE)liveInit();else{view();
